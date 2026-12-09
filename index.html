@@ -9,7 +9,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#293b60,#080d18 72%);
 header{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #354362;background:#080e1dcc}.brand{font-weight:1000;letter-spacing:1.5px;font-size:clamp(17px,3vw,25px)}.brand span{color:var(--gold)}.tag{font-size:11px;color:#aab7d1;letter-spacing:2px}
 main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192b;border:1px solid #3a496b;border-radius:18px;overflow:hidden;box-shadow:0 22px 70px #0009}
 .hud{display:grid;grid-template-columns:1fr 90px 1fr;gap:12px;align-items:center;padding:15px;background:linear-gradient(90deg,#1a2947,#11182a,#40243b)}.playerhud{min-width:0}.playerhud.right{text-align:right}.fightername{font-weight:950;color:var(--gold);font-size:clamp(13px,2.5vw,19px);text-transform:uppercase;letter-spacing:1px}.bar{height:17px;background:#432d3a;border:2px solid #e6d3a4;border-radius:99px;overflow:hidden;margin-top:6px}.life{height:100%;width:100%;background:linear-gradient(90deg,#66e39c,#d6ff91);transition:width .12s}.right .life{margin-left:auto;background:linear-gradient(90deg,#ffdc7a,#ff827b)}.timer{text-align:center;font-size:34px;font-weight:1000}.round{text-align:center;color:#c5cce0;font-size:10px;letter-spacing:1px}
-.stage{position:relative;background:#121c31;perspective:1000px;overflow:hidden}.stage canvas{filter:saturate(1.12) contrast(1.04)}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:crosshair}.stage canvas#models3d{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:none}
+.stage{position:relative;background:#121c31;perspective:1000px;overflow:hidden}.stage canvas{filter:saturate(1.12) contrast(1.04)}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:crosshair}.stage canvas#models3d{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:none}.render3d-status{position:absolute;z-index:5;left:10px;top:10px;padding:6px 9px;border-radius:7px;background:#090f20dd;border:1px solid #71809e;color:#ffe08a;font:800 11px system-ui;pointer-events:none;text-shadow:0 1px 2px #000}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080d19d9;padding:18px;text-align:center}.overlay.hidden{display:none}.dialog{max-width:720px;background:linear-gradient(145deg,#263758,#121a2c);border:1px solid #69789c;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0009}.dialog{animation:dialogIn .65s cubic-bezier(.2,.8,.2,1)}@keyframes dialogIn{from{transform:perspective(900px) rotateX(13deg) scale(.82);opacity:0}to{transform:perspective(900px) rotateX(0) scale(1);opacity:1}}.dialog h1{font-size:clamp(26px,6vw,44px);line-height:1;margin:0 0 10px;color:var(--gold);text-shadow:0 4px #5b2e37}.dialog p{color:#d3dbee}.btn{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(180deg,#ffe58a,#e5a73e);color:#271a12;font-weight:1000;font-size:16px;cursor:pointer;box-shadow:0 4px #89542a}.btn:active{transform:translateY(2px);box-shadow:0 2px #89542a}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;background:#0d1424;border-top:1px solid #303b58}.controlcard{background:#151f34;border:1px solid #303f60;border-radius:12px;padding:12px}.controlcard b{color:var(--gold)}.keys{font-size:13px;line-height:1.9}.key{display:inline-block;padding:1px 7px;border:1px solid #667493;border-radius:5px;background:#26334e;font-weight:900;font-size:12px}.footer{padding:12px 16px;color:#95a3c0;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.sound-toggle{border:1px solid #71809e;border-radius:8px;padding:6px 10px;background:#1b2942;color:#fff;font-weight:800;font-size:11px;cursor:pointer}.sound-toggle:hover{background:#293b5d}
 .select-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.fighter-choice{border:2px solid #536482;border-radius:14px;padding:13px;background:linear-gradient(145deg,#263956,#121a2c);color:#fff;cursor:pointer;text-align:left;transition:.18s}.fighter-choice.selected{border-color:#ffd36a;box-shadow:0 0 0 2px #ffd36a55,0 0 24px #ffd36a33;transform:translateY(-3px)}.fighter-choice strong{display:block;color:#ffda83;font-size:20px}.fighter-choice small{display:block;color:#d0d9ea;margin-top:5px;line-height:1.4}.fighter-icon{font-size:42px;display:block;margin-bottom:5px}.select-note{font-size:13px;color:#b9c7df;margin:10px 0 16px}@media(max-width:600px){.select-grid{gap:8px}.fighter-choice{padding:9px}.fighter-icon{font-size:32px}.hud{grid-template-columns:1fr 54px 1fr;padding:9px;gap:6px}.timer{font-size:26px}.controls{grid-template-columns:1fr}.dialog{padding:18px}}
@@ -22,7 +22,7 @@ main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192
  <div><div class="timer" id="timer">99</div><div class="round" id="round">RONDA 1</div></div>
  <div class="playerhud right"><div class="fightername" id="cpuName">CPU · Axel</div><div class="bar"><div class="life" id="life2"></div></div></div>
 </div>
-<div class="stage"><canvas id="game" width="960" height="540" aria-label="Juego de lucha 2.5D"></canvas><canvas id="models3d" width="960" height="540" aria-hidden="true"></canvas>
+<div class="stage"><canvas id="game" width="960" height="540" aria-label="Juego de lucha 2.5D"></canvas><canvas id="models3d" width="960" height="540" aria-hidden="true"></canvas><div id="render3dStatus" class="render3d-status">3D: INICIANDO…</div>
 <div class="overlay" id="overlay"><div class="dialog"><div style="font-size:34px">🥊 ⚡ 🥋</div><h1>ELIGE TU LUCHADOR</h1><p>Selecciona el personaje que controlarás. Tu rival será elegido automáticamente al azar por la IA.</p><div class="select-grid"><button type="button" class="fighter-choice selected" id="pick0" aria-pressed="true"><span class="fighter-icon">🥋</span><strong>ROCCO</strong><small>Estilo clásico · Artes marciales · Golpes rápidos</small></button><button type="button" class="fighter-choice" id="pick1" aria-pressed="false"><span class="fighter-icon">🥊</span><strong>AXEL</strong><small>Estilo agresivo · Potencia · Contraataques</small></button></div><p class="select-note">La CPU elegirá a Rocco o Axel al azar. ¡Incluso puede tocarte un combate espejo!</p><button class="btn" id="start">COMENZAR PELEA</button></div></div>
 </div>
 <div class="controls">
@@ -634,6 +634,7 @@ function fighter(f){
 }
 /* ===== Modelos 3D procedurales: cámara lateral ortográfica para conservar el combate 2.5D ===== */
 let threeRenderer=null,threeScene=null,threeCamera=null,threeReady=false,modelP1=null,modelP2=null;
+function set3DStatus(message,ok=false){const el=$('render3dStatus');if(el){el.textContent=message;el.style.color=ok?'#9dffbd':'#ffe08a';el.style.borderColor=ok?'#55bd7b':'#d9a84b';}}
 function init3D(){
  if(!window.THREE)return false;
  try{
@@ -649,12 +650,12 @@ function init3D(){
   const key=new T.DirectionalLight(0xffe2b2,2.4);key.position.set(-180,260,380);threeScene.add(key);
   const rim=new T.DirectionalLight(0x72baff,1.15);rim.position.set(220,120,-180);threeScene.add(rim);
   threeReady=true;
-  const status=$('status');if(status)status.textContent='Motor 3D inicializado · preparando luchadores…';
+  set3DStatus('3D: MOTOR INICIADO · PREPARANDO…');
   console.info('[3D] WebGL inicializado',T.REVISION,threeRenderer.getContext().getParameter(threeRenderer.getContext().VERSION));
   return true;
  }catch(err){
   console.error('[3D] No se pudo inicializar WebGL:',err);
-  const status=$('status');if(status)status.textContent='3D no disponible: '+(err&&err.message?err.message:'error WebGL');
+  set3DStatus('3D: ERROR WEBGL · '+(err&&err.message?err.message:'no disponible'));
   threeReady=false;return false;
  }
 }
@@ -793,11 +794,11 @@ function draw3DFighters(){
   if(!modelP1||modelP1.userData.name!==p1.name){if(modelP1)threeScene.remove(modelP1);modelP1=make3DModel(p1);modelP1.userData.name=p1.name;}
   if(!modelP2||modelP2.userData.name!==p2.name){if(modelP2)threeScene.remove(modelP2);modelP2=make3DModel(p2);modelP2.userData.name=p2.name;}
   pose3D(modelP1,p1);pose3D(modelP2,p2);threeRenderer.render(threeScene,threeCamera);
-  const status=$('status');if(status)status.textContent='MODO 3D ACTIVO · modelos y texturas cargados';
+  set3DStatus('3D: ACTIVO · MODELOS + TEXTURAS',true);
   return true;
  }catch(err){
   console.error('[3D] Fallo creando/dibujando modelos o texturas:',err);
-  const status=$('status');if(status)status.textContent='Error en modelo 3D: '+(err&&err.message?err.message:'error desconocido');
+  set3DStatus('3D: ERROR MODELO · '+(err&&err.message?err.message:'desconocido'));
   threeReady=false;
   const mc=$('models3d');if(mc){const c=mc.getContext('webgl2')||mc.getContext('webgl');if(c)c.clear(c.COLOR_BUFFER_BIT|c.DEPTH_BUFFER_BIT);}
   return false;
@@ -970,7 +971,7 @@ window.__threeLoadPromise.then(ok=>{
  if(ok&&!threeReady){init3D();draw();}
  if(!ok){
   console.error('[3D] Three.js no se pudo descargar desde ninguno de los CDN.');
-  const status=$('status');if(status)status.textContent='3D: no se pudo descargar Three.js (revisa conexión/CDN).';
+  set3DStatus('3D: CDN BLOQUEADO · NO SE DESCARGÓ THREE.JS');
  }
 });
 resetRound();
