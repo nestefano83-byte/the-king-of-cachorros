@@ -646,18 +646,22 @@ function make3DModel(f){
  const legs=[];
  for(let i=0;i<2;i++){
   const z=i===0?9:-8,upper=bone(root,i===0?pants:pants, i===0?10.5:9.5),lower=bone(root,i===0?skin:pants, i===0?7.5:7);
-  const knee=orb(root,skin,0,0,z,7.8,7.8,7),foot=orb(root,f.style===0?skin:dark,0,0,z+2,13,6.5,8);
+  const knee=orb(root,skin,0,0,z,7.8,7.8,7),foot=orb(root,dark,0,0,z+2,14,7,9);
   const band=orb(root,accent,0,0,z, i===0?11:9,2,7);
-  legs.push({z,upper,lower,knee,foot,band});
+  const thigh=orb(root,pants,0,0,z,10,17,9),calf=orb(root,f.style===0?pants:skin,0,0,z,7.5,13,7.5);
+  legs.push({z,upper,lower,knee,foot,band,thigh,calf});
  }
  // Cadera y tronco con volumen real.
  const pelvis=orb(root,pants,0,57,0,20,13,13);
  if(f.style===0){const belt=orb(root,accent,0,66,1,20,3.5,13);belt.scale.set(20,3.5,13);}
- const torso=orb(root,f.style===0?shirt:skin,0,99,0,21,31,14);
+ const torso=orb(root,f.style===0?shirt:skin,0,99,0,23,32,15);
  if(f.style===1){
-  orb(root,skinLight,-8,105,11,10,9,4);orb(root,skin,8,105,11,10,9,4);
+  orb(root,skinLight,-9,109,12,11,9,4);orb(root,skin,9,109,12,11,9,4);
+  orb(root,skinLight,-7,91,12,8,8,3.5);orb(root,skinLight,7,91,12,8,8,3.5);
   orb(root,skin,0,84,12,12,13,3);
+  for(let j=0;j<3;j++){orb(root,skinLight,-5,82-j*7,13,4.5,2.3,1.8);orb(root,skinLight,5,82-j*7,13,4.5,2.3,1.8);}
  }else{
+  orb(root,shirt,0,102,13,15,22,3);orb(root,accent,0,101,16,2,18,1.2);
   // Cuello de camiseta y ribetes dorados.
   orb(root,skin,0,127,0,8,10,8);
   const trim=orb(root,accent,0,77,0,18,2,13);
@@ -668,18 +672,23 @@ function make3DModel(f){
  if(f.style===1)orb(headGroup,hair,-14,-4,-2,5,15,5);
  // Rasgos visibles en perfil, mirando hacia la derecha.
  orb(headGroup,skin,12,-2,3,5,4,5);
+ orb(headGroup,skinLight,-10,-1,9,3.5,5,3);orb(headGroup,skin,15,-1,10,5,3,3);
  orb(headGroup,eye,8,4,11,3.5,2.5,1.3);orb(headGroup,black,9,4,12,1.2,1.8,.8);
- orb(headGroup,black,14,-8,5,3,1.3,2);
+ orb(headGroup,hair,8,8,12,4.5,1.5,1.2);orb(headGroup,black,14,-8,5,3,1.3,2);
+ if(f.style===1){orb(headGroup,hair,0,-13,10,8,2,2);orb(headGroup,skinLight,3,-5,12,5,1.2,1);}
  if(f.style===0){const bandana=orb(headGroup,accent,-1,8,1,15,3,13);orb(headGroup,accent,-16,4,-1,8,2,3);}
  const arms=[];
  for(let i=0;i<2;i++){
   const z=i===0?17:-12,upper=bone(root,skin,i===0?8.5:7.5),lower=bone(root,skin,i===0?6.8:6.2);
-  const elbow=orb(root,skin,0,0,z,7,7,7),glove=orb(root,f.style===0?white:accent,0,0,z+2,10,9,8);
+  const elbow=orb(root,skin,0,0,z,7,7,7),glove=orb(root,f.style===0?white:accent,0,0,z+2,11,10,9);
   const wrap=orb(root,f.style===0?white:dark,0,0,z,7.2,3,7);
-  arms.push({z,upper,lower,elbow,glove,wrap});
+  const bicep=orb(root,skin,0,0,z,9,12,8),forearm=orb(root,skin,0,0,z,7,12,7);
+  arms.push({z,upper,lower,elbow,glove,wrap,bicep,forearm});
  }
  // Insignia 3D del luchador.
  const badge=orb(root,accent,0,98,14.2,4,4,1.5);
+ if(f.style===0){orb(root,accent,-15,62,12,5,3,2);orb(root,white,0,52,10,15,2,2);}
+ else{orb(root,accent,0,64,13,18,3,2);orb(root,dark,-13,56,8,5,4,4);}
  root.userData={legs,arms,torso,headGroup,pelvis,shadow,style:f.style};
  return root;
 }
@@ -692,7 +701,7 @@ function pose3D(root,f){
  const hit=st==='hurt'?Math.min(1,f.stun/230):0;
  const ko=st==='ko'?Math.min(1,(f.koT||0)/650):0;
  const punch=(st==='punch'||st==='elbow'||st==='hook'||st==='special')&&f.attack>0;
- root.position.set(f.x-480,270-f.y,0);root.scale.x=f.face;root.rotation.z=st==='ko'?-1.5*ko:(hit?-.18:0);
+ root.position.set(f.x-480,270-f.y,0);root.scale.set(f.face*1.12,1.12,1.12);root.rotation.z=st==='ko'?-1.5*ko:(hit?-.18:0);
  root.visible=true;
  u.torso.position.y=99-crouch;u.torso.rotation.z=punch?-.16*strike:(f.crouching?-.08:0);
  u.pelvis.position.y=57-crouch*.7;
@@ -708,6 +717,7 @@ function pose3D(root,f){
   if(hit){elbow=[front?8:-12,94,a.z];hand=[front?5:-4,80,a.z+2];}
   setBone(a.upper,shoulder,elbow,a.z);setBone(a.lower,elbow,hand,a.z);
   a.elbow.position.set(elbow[0],elbow[1],a.z);a.glove.position.set(hand[0],hand[1],a.z+4);a.wrap.position.set(hand[0]-3,hand[1],a.z+1);
+  a.bicep.position.set((shoulder[0]+elbow[0])*.5,(shoulder[1]+elbow[1])*.5,a.z);a.forearm.position.set((elbow[0]+hand[0])*.5,(elbow[1]+hand[1])*.5,a.z+1);
  });
  u.legs.forEach((l,i)=>{
   const front=i===0,hip=[front?9:-9,57-crouch*.6,l.z],swing=walk*(front?1:-1);
@@ -718,6 +728,7 @@ function pose3D(root,f){
   setBone(l.upper,hip,knee,l.z);
   setBone(l.lower,knee,foot,l.z);
   l.knee.position.set(knee[0],knee[1],l.z);l.foot.position.set(foot[0]+7,foot[1],l.z+2);
+  l.thigh.position.set((hip[0]+knee[0])*.5,(hip[1]+knee[1])*.5,l.z);l.calf.position.set((knee[0]+foot[0])*.5,(knee[1]+foot[1])*.5,l.z+1);
   l.band.position.set((hip[0]+knee[0])*.5,(hip[1]+knee[1])*.5,l.z+1);
  });
  if(st==='victory'){u.arms.forEach((a,i)=>{a.glove.position.y=153+(i?0:8)+Math.sin(f.anim*.12)*5;a.glove.position.x=i? -10:10;});}
@@ -726,7 +737,8 @@ function draw3DFighters(){
  if(!threeReady)return;
  if(!modelP1||modelP1.userData.name!==p1.name){if(modelP1)threeScene.remove(modelP1);modelP1=make3DModel(p1);modelP1.userData.name=p1.name;}
  if(!modelP2||modelP2.userData.name!==p2.name){if(modelP2)threeScene.remove(modelP2);modelP2=make3DModel(p2);modelP2.userData.name=p2.name;}
- pose3D(modelP1,p1);pose3D(modelP2,p2);threeRenderer.render(threeScene,threeCamera);
+ try{pose3D(modelP1,p1);pose3D(modelP2,p2);threeRenderer.render(threeScene,threeCamera);return true;}
+ catch(err){console.warn('Fallo del render 3D; se activa el dibujo clásico.',err);threeReady=false;return false;}
 }
 function burst(x,y,color){for(let i=0;i<14;i++)particles.push({x,y,vx:(Math.random()-.5)*8,vy:(Math.random()-.8)*8,life:25,color});}
 function beginAttack(f,type){if(f.cool>0||f.stun>0||f.block||f.attack>0)return;if(type==='special'){if(f.energy<35)return;f.energy-=35;}f.kind=type;f.state=type;f.attack=type==='special'?390:type==='kick'?280:type==='hook'?300:type==='elbow'?255:220;f.attackTotal=f.attack;f.cool=type==='special'?850:type==='kick'?520:type==='hook'?600:type==='elbow'?470:390;f.hitDone=false;f.vx*=.35;sfx(type==='punch'?'punch':type);}
@@ -861,7 +873,7 @@ function drawEndingFront(){
 function draw(){
  background();
  if(ending)drawEndingBack();
- if(threeReady){draw3DFighters();}else{fighter(p1);fighter(p2);}
+ if(!threeReady||!draw3DFighters()){fighter(p1);fighter(p2);}
  particles.forEach(q=>{ctx.globalAlpha=q.life/25;ctx.fillStyle=q.color;ctx.beginPath();ctx.arc(q.x,q.y,4,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;
  [p1,p2].forEach((f,i)=>{rr(i?770:60,498,130,8,5,'#36415a');rr(i?770:60,498,130*f.energy/100,8,5,f.accent);label('ENERGÍA',i?835:125,490,10,'#fff');});
  if(ending)drawEndingFront();
@@ -889,8 +901,8 @@ canvas.addEventListener('mousedown',e=>{
  beginAttack(p1,'hook');
 });
 canvas.addEventListener('dragstart',e=>e.preventDefault());
-// Renderizado 3D desactivado temporalmente: usar los luchadores 2D estables.
-// init3D();
+// Inicializa los modelos 3D; si WebGL no está disponible, el juego conserva el render 2D.
+init3D();
 resetRound();
 requestAnimationFrame(loop);
 })();
