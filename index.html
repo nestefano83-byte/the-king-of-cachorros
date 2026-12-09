@@ -168,93 +168,102 @@ function background(){
 }
 function limb(x1,y1,x2,y2,width,color){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
 function fighter(f){
- const walk=f.state==='walk'?Math.sin(f.anim*.22):0,bob=f.state==='idle'?Math.sin(f.anim*.075)*2:Math.abs(walk)*2;
+ const walk=f.state==='walk'?Math.sin(f.anim*.22):0;
+ const bob=f.state==='idle'?Math.sin(f.anim*.075)*1.6:Math.abs(walk)*1.5;
  const punch=f.state==='punch'&&f.attack>0,kick=f.state==='kick'&&f.attack>0,special=f.state==='special'&&f.attack>0;
- const skinLight='#f3c5a3',skinMid=f.skin,skinDark='#593b38';
- const grad=(x1,y1,x2,y2,a,b)=>{let g=ctx.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,a);g.addColorStop(.48,b);g.addColorStop(1,a);return g;};
- const stroke=(x1,y1,x2,y2,w,a,b)=>{ctx.strokeStyle=grad(x1-w,y1,x2+w,y2,a,b);ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();};
- const joint=(x,y,r)=>{ctx.fillStyle=grad(x-r,y-r,x+r,y+r,skinDark,skinLight);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();};
- const glove=(x,y,angle)=>{ctx.save();ctx.translate(x,y);ctx.rotate(angle);rr(-12,-10,25,21,8,f.accent);rr(-8,-7,17,11,5,'#20283a');ctx.strokeStyle='#fff8';ctx.lineWidth=1.5;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-5+i*6,-7);ctx.lineTo(-5+i*6,-1);ctx.stroke();}ctx.restore();};
+ const skin=f.skin,light='#f4c8a8',shadow='#573b38';
+ const shade=(x,y,w,h,c1,c2)=>{const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,c1);g.addColorStop(.48,c2);g.addColorStop(1,c1);return g;};
+ const path=(points,fill,strokeColor)=>{ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(strokeColor){ctx.strokeStyle=strokeColor;ctx.lineWidth=1.5;ctx.stroke();}};
+ const muscle=(x1,y1,x2,y2,w1,w2,color1,color2)=>{
+   const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+   ctx.beginPath();ctx.moveTo(x1+nx*w1/2,y1+ny*w1/2);
+   ctx.quadraticCurveTo((x1+x2)/2+nx*(w1+w2)*.36,(y1+y2)/2+ny*(w1+w2)*.36,x2+nx*w2/2,y2+ny*w2/2);
+   ctx.lineTo(x2-nx*w2/2,y2-ny*w2/2);
+   ctx.quadraticCurveTo((x1+x2)/2-nx*(w1+w2)*.36,(y1+y2)/2-ny*(w1+w2)*.36,x1-nx*w1/2,y1-ny*w1/2);
+   ctx.closePath();ctx.fillStyle=shade(Math.min(x1,x2)-w1,y1,Math.abs(dx)+w1,Math.abs(dy)+w2,color1,color2);ctx.fill();
+   ctx.strokeStyle='#241f2a55';ctx.lineWidth=1.2;ctx.stroke();
+ };
+ const joint=(x,y,rx,ry)=>{ctx.fillStyle=shade(x-rx,y-ry,rx*2,ry*2,shadow,light);ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();};
+ const glove=(x,y,rot=0)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fillStyle=shade(-14,-12,29,25,'#111827',f.accent);ctx.beginPath();ctx.roundRect(-14,-12,29,25,9);ctx.fill();ctx.fillStyle='#202b3c';ctx.beginPath();ctx.roundRect(-10,-8,20,11,5);ctx.fill();ctx.strokeStyle='#fff9';ctx.lineWidth=1.5;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-7+i*6,-7);ctx.lineTo(-7+i*6,-1);ctx.stroke();}ctx.restore();};
  ctx.save();ctx.translate(f.x,f.y+bob);ctx.scale(f.face,1);
- // Ground shadow and foot contact
- ctx.globalAlpha=.35;ctx.fillStyle='#050812';ctx.beginPath();ctx.ellipse(0,2,49,11,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
- // Human proportions: longer legs, compact joints and natural foot contact.
- ctx.save();ctx.scale(1,1.42);
- // Rear leg: thigh, knee, shin and detailed shoe
- let rearSwing=walk*8,frontSwing=-walk*8;
- if(kick)frontSwing=43;
- stroke(-13,-48,-18+rearSwing,-22,19,'#101827',f.pants);
- joint(-18+rearSwing,-22,9);
- stroke(-18+rearSwing,-22,-28+rearSwing,-7,14,'#111827','#46516a');
- stroke(13,-48,18+frontSwing,-22,19,'#101827',f.pants);
- joint(18+frontSwing,-22,9);
- stroke(18+frontSwing,-22,29+frontSwing,-7,14,'#111827','#46516a');
- // Trouser panels, seams, knee guards
- ctx.strokeStyle='#ffffff45';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-15,-42);ctx.lineTo(-19+rearSwing,-26);ctx.moveTo(14,-42);ctx.lineTo(19+frontSwing,-26);ctx.stroke();
- rr(-27+rearSwing,-29,17,8,3,f.accent);rr(10+frontSwing,-29,17,8,3,f.accent);
- // Boots with toe caps, sole and laces
- rr(-45+rearSwing,-13,31,13,5,'#101522');rr(14+frontSwing,-13,34,13,5,'#101522');
- rr(-43+rearSwing,-14,27,5,3,'#30394c');rr(16+frontSwing,-14,29,5,3,'#30394c');
- ctx.strokeStyle=f.accent;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-37+rearSwing,-7);ctx.lineTo(-23+rearSwing,-7);ctx.moveTo(21+frontSwing,-7);ctx.lineTo(36+frontSwing,-7);ctx.stroke();
- for(let i=0;i<3;i++){ctx.fillStyle='#d8dce8';ctx.fillRect(-35+rearSwing+i*5,-12,2,3);ctx.fillRect(22+frontSwing+i*5,-12,2,3);}
- ctx.restore();
- // Torso silhouette and layered clothing
- ctx.fillStyle=grad(-30,-127,30,-42,'#101827',f.shirt);
- ctx.beginPath();ctx.moveTo(-17,-128);ctx.quadraticCurveTo(-31,-122,-32,-96);ctx.lineTo(-26,-52);ctx.quadraticCurveTo(0,-42,26,-52);ctx.lineTo(32,-96);ctx.quadraticCurveTo(31,-122,17,-128);ctx.closePath();ctx.fill();
- // Deltoids, pectoral panels and abdominal folds
- ctx.fillStyle=f.accent;ctx.beginPath();ctx.moveTo(-27,-116);ctx.quadraticCurveTo(-21,-128,-11,-126);ctx.lineTo(-6,-117);ctx.lineTo(-20,-108);ctx.fill();
- ctx.beginPath();ctx.moveTo(27,-116);ctx.quadraticCurveTo(21,-128,11,-126);ctx.lineTo(6,-117);ctx.lineTo(20,-108);ctx.fill();
- ctx.strokeStyle='#ffffff55';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-17,-112);ctx.quadraticCurveTo(-8,-119,0,-111);ctx.quadraticCurveTo(8,-119,17,-112);ctx.moveTo(0,-108);ctx.lineTo(0,-59);ctx.stroke();
- ctx.strokeStyle='#101827aa';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-17,-91);ctx.quadraticCurveTo(-8,-85,0,-90);ctx.quadraticCurveTo(8,-85,17,-91);ctx.moveTo(-15,-77);ctx.quadraticCurveTo(-7,-72,0,-77);ctx.quadraticCurveTo(7,-72,15,-77);ctx.moveTo(-12,-63);ctx.quadraticCurveTo(0,-58,12,-63);ctx.stroke();
- // Jacket lapels and stitching
- ctx.fillStyle=f.accent;ctx.beginPath();ctx.moveTo(-17,-126);ctx.lineTo(-3,-108);ctx.lineTo(-13,-102);ctx.lineTo(-22,-121);ctx.fill();
- ctx.beginPath();ctx.moveTo(17,-126);ctx.lineTo(3,-108);ctx.lineTo(13,-102);ctx.lineTo(22,-121);ctx.fill();
- ctx.strokeStyle='#fff8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-23,-97);ctx.lineTo(-19,-61);ctx.moveTo(23,-97);ctx.lineTo(19,-61);ctx.stroke();
- // Belt, buckle and waist panels
- rr(-28,-53,56,11,4,'#171d2b');rr(-9,-55,18,14,3,f.accent);rr(-4,-52,8,8,2,'#f8dda0');
- ctx.fillStyle='#111827';ctx.beginPath();ctx.moveTo(-24,-42);ctx.lineTo(-9,-42);ctx.lineTo(-14,-26);ctx.lineTo(-27,-30);ctx.fill();ctx.beginPath();ctx.moveTo(24,-42);ctx.lineTo(9,-42);ctx.lineTo(14,-26);ctx.lineTo(27,-30);ctx.fill();
+ // Ground contact shadow
+ ctx.globalAlpha=.4;ctx.fillStyle='#050812';ctx.beginPath();ctx.ellipse(0,3,43,9,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ // Legs: distinct hips, muscular thighs, knees, calves and athletic shoes.
+ const backStep=walk*10,frontStep=-walk*10;
+ let kickLift=kick?34:0;
+ // Rear leg
+ muscle(-13,-76,-20+backStep,-39,28,19,'#172033',f.pants);
+ joint(-20+backStep,-39,10,10);
+ muscle(-20+backStep,-39,-27+backStep,-9,17,13,'#111827','#46516a');
+ // Front leg and raised kick
+ muscle(13,-76,19+frontStep,-42-kickLift,29,19,'#172033',f.pants);
+ joint(19+frontStep,-42-kickLift,10,10);
+ muscle(19+frontStep,-42-kickLift,27+frontStep,-10-kickLift,17,13,'#111827','#46516a');
+ // Trouser seams and knee guards
+ ctx.strokeStyle='#ffffff55';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-18,-67);ctx.lineTo(-20+backStep,-45);ctx.moveTo(18,-67);ctx.lineTo(19+frontStep,-48-kickLift);ctx.stroke();
+ ctx.fillStyle=f.accent;ctx.beginPath();ctx.roundRect(-29+backStep,-47,18,8,3);ctx.roundRect(10+frontStep,-50-kickLift,18,8,3);ctx.fill();
+ // Shoes, ankle collars and visible soles
+ ctx.fillStyle='#0b1220';ctx.beginPath();ctx.roundRect(-43+backStep,-13,33,13,5);ctx.roundRect(13+frontStep,-14-kickLift,35,14,5);ctx.fill();
+ ctx.fillStyle='#384257';ctx.beginPath();ctx.roundRect(-40+backStep,-15,27,5,3);ctx.roundRect(16+frontStep,-16-kickLift,28,5,3);ctx.fill();
+ ctx.strokeStyle=f.accent;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-36+backStep,-7);ctx.lineTo(-19+backStep,-7);ctx.moveTo(20+frontStep,-8-kickLift);ctx.lineTo(39+frontStep,-8-kickLift);ctx.stroke();
+ for(let i=0;i<3;i++){ctx.fillStyle='#e3e7ee';ctx.fillRect(-34+backStep+i*5,-12,2,3);ctx.fillRect(22+frontStep+i*5,-13-kickLift,2,3);}
+ // Pelvis and waist: narrower waist, broad hip line
+ ctx.fillStyle=shade(-25,-89,50,32,'#101827',f.pants);
+ ctx.beginPath();ctx.moveTo(-23,-87);ctx.quadraticCurveTo(-29,-70,-21,-57);ctx.lineTo(-15,-49);ctx.lineTo(15,-49);ctx.lineTo(22,-58);ctx.quadraticCurveTo(29,-72,23,-87);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#ffffff35';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-18,-82);ctx.lineTo(-13,-59);ctx.moveTo(18,-82);ctx.lineTo(13,-59);ctx.stroke();
+ // Torso silhouette: trapezius, broad shoulders, chest tapering into waist
+ const torso=ctx.createLinearGradient(-35,-164,35,-53);torso.addColorStop(0,'#111a2b');torso.addColorStop(.25,f.shirt);torso.addColorStop(.7,f.shirt);torso.addColorStop(1,'#101827');
+ ctx.fillStyle=torso;ctx.beginPath();ctx.moveTo(-13,-159);ctx.quadraticCurveTo(-29,-165,-39,-151);ctx.quadraticCurveTo(-43,-137,-31,-112);ctx.lineTo(-25,-82);ctx.quadraticCurveTo(-17,-69,0,-68);ctx.quadraticCurveTo(17,-69,25,-82);ctx.lineTo(31,-112);ctx.quadraticCurveTo(43,-137,39,-151);ctx.quadraticCurveTo(29,-165,13,-159);ctx.closePath();ctx.fill();
+ // Chest volume and pectoral separation
+ ctx.fillStyle='#ffffff18';ctx.beginPath();ctx.moveTo(-31,-145);ctx.quadraticCurveTo(-17,-157,-3,-146);ctx.quadraticCurveTo(-2,-132,-15,-127);ctx.quadraticCurveTo(-28,-129,-31,-145);ctx.fill();
+ ctx.beginPath();ctx.moveTo(31,-145);ctx.quadraticCurveTo(17,-157,3,-146);ctx.quadraticCurveTo(2,-132,15,-127);ctx.quadraticCurveTo(28,-129,31,-145);ctx.fill();
+ ctx.strokeStyle='#11182799';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-148);ctx.quadraticCurveTo(-3,-137,0,-127);ctx.stroke();
+ // Abdominal definition subtly visible through fitted fabric
+ ctx.strokeStyle='#10182799';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-15,-116);ctx.quadraticCurveTo(-7,-111,0,-116);ctx.quadraticCurveTo(7,-111,15,-116);ctx.moveTo(-13,-101);ctx.quadraticCurveTo(-6,-97,0,-101);ctx.quadraticCurveTo(6,-97,13,-101);ctx.moveTo(-10,-87);ctx.quadraticCurveTo(0,-83,10,-87);ctx.stroke();
+ ctx.strokeStyle='#ffffff33';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-24,-137);ctx.quadraticCurveTo(-15,-130,-8,-132);ctx.moveTo(24,-137);ctx.quadraticCurveTo(15,-130,8,-132);ctx.stroke();
+ // Clothing panels, collar, seams and belt
+ path([[-14,-159],[0,-143],[14,-159],[8,-129],[0,-135],[-8,-129]],f.accent);
+ ctx.strokeStyle='#fff8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-30,-126);ctx.lineTo(-23,-83);ctx.moveTo(30,-126);ctx.lineTo(23,-83);ctx.stroke();
+ ctx.fillStyle='#151c2b';ctx.beginPath();ctx.roundRect(-25,-79,50,10,3);ctx.fill();ctx.fillStyle=f.accent;ctx.beginPath();ctx.roundRect(-8,-81,16,14,3);ctx.fill();ctx.fillStyle='#f8dda0';ctx.fillRect(-4,-77,8,6);
  // Neck and trapezius
- ctx.fillStyle=grad(-9,-145,9,-123,skinDark,skinLight);rr(-9,-144,18,23,6,grad(-9,-145,9,-123,skinDark,skinLight));
- // Arms: shoulders, upper arms, elbows, forearms and fists
+ ctx.fillStyle=shade(-10,-181,20,28,shadow,light);ctx.beginPath();ctx.roundRect(-9,-180,18,29,6);ctx.fill();
+ muscle(-31,-151,-12,-164,17,14,skin,light);muscle(31,-151,12,-164,17,14,skin,light);
+ // Arms with separate biceps, elbows, forearms and gloves
  if(f.block){
-  stroke(22,-113,34,-137,18,skinDark,skinLight);joint(34,-137,9);stroke(34,-137,17,-153,14,skinDark,skinLight);glove(12,-158,-.25);
-  stroke(-22,-113,-8,-137,18,skinDark,skinLight);joint(-8,-137,9);stroke(-8,-137,-2,-153,14,skinDark,skinLight);glove(-5,-158,.18);
+   muscle(31,-148,38,-176,20,15,skin,light);joint(38,-176,8,9);muscle(38,-176,18,-190,15,12,skin,light);glove(13,-194,-.35);
+   muscle(-31,-148,-18,-173,20,15,skin,light);joint(-18,-173,8,9);muscle(-18,-173,-8,-188,15,12,skin,light);glove(-5,-192,.25);
  }else if(punch||special){
-  stroke(22,-113,40,-105,18,skinDark,skinLight);joint(40,-105,9);stroke(40,-105,57+(special?22:0),-98,14,skinDark,skinLight);glove(66+(special?22:0),-98,0);
-  stroke(-22,-113,-32,-86,17,skinDark,skinLight);joint(-32,-86,8);stroke(-32,-86,-40,-75,13,skinDark,skinLight);glove(-45,-72,-.3);
+   muscle(31,-148,45,-133,20,17,skin,light);joint(45,-133,9,9);muscle(45,-133,65+(special?18:0),-129,16,13,skin,light);glove(75+(special?18:0),-128,.02);
+   muscle(-31,-148,-40,-116,18,15,skin,light);joint(-40,-116,8,8);muscle(-40,-116,-48,-102,14,11,skin,light);glove(-52,-99,-.3);
  }else{
-  stroke(22,-113,31,-91+walk*3,18,skinDark,skinLight);joint(31,-91+walk*3,9);stroke(31,-91+walk*3,38,-79+walk*3,13,skinDark,skinLight);glove(43,-77+walk*3,.15);
-  stroke(-22,-113,-31,-91-walk*3,18,skinDark,skinLight);joint(-31,-91-walk*3,9);stroke(-31,-91-walk*3,-38,-79-walk*3,13,skinDark,skinLight);glove(-43,-77-walk*3,-.15);
+   const swing=walk*5;
+   muscle(31,-148,38,-119+swing,20,16,skin,light);joint(38,-119+swing,9,9);muscle(38,-119+swing,45,-99+swing,15,12,skin,light);glove(49,-96+swing,.18);
+   muscle(-31,-148,-38,-119-swing,20,16,skin,light);joint(-38,-119-swing,9,9);muscle(-38,-119-swing,-45,-99-swing,15,12,skin,light);glove(-49,-96-swing,-.18);
  }
- // Shoulder caps and sleeve piping
- ctx.strokeStyle=f.accent;ctx.lineWidth=3;ctx.beginPath();ctx.arc(-22,-112,10,Math.PI*.1,Math.PI*.85);ctx.arc(22,-112,10,Math.PI*.15,Math.PI*.9);ctx.stroke();
- // Smaller head relative to shoulders, with a defined jaw: less cartoon-like proportions.
- ctx.save();ctx.translate(0,-154);ctx.scale(.68,.68);ctx.translate(0,154);
- // Neck shadow, ears, jaw and face
- let face=ctx.createRadialGradient(-9,-162,3,0,-153,35);face.addColorStop(0,skinLight);face.addColorStop(.72,skinMid);face.addColorStop(1,skinDark);
- ctx.fillStyle=face;ctx.beginPath();ctx.moveTo(-24,-171);ctx.quadraticCurveTo(-29,-154,-20,-135);ctx.quadraticCurveTo(0,-121,20,-135);ctx.quadraticCurveTo(29,-154,24,-171);ctx.quadraticCurveTo(15,-188,0,-185);ctx.quadraticCurveTo(-18,-187,-24,-171);ctx.fill();
- ctx.fillStyle=skinMid;ctx.beginPath();ctx.ellipse(-25,-155,5,8,0,0,Math.PI*2);ctx.ellipse(25,-155,5,8,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle=skinDark;ctx.beginPath();ctx.arc(-25,-155,2.5,0,Math.PI*2);ctx.arc(25,-155,2.5,0,Math.PI*2);ctx.fill();
- // Hair cap, sideburns and individual locks
- ctx.fillStyle=f.hair;ctx.beginPath();ctx.moveTo(-27,-160);ctx.quadraticCurveTo(-37,-190,-12,-190);ctx.quadraticCurveTo(7,-199,23,-183);ctx.quadraticCurveTo(35,-173,27,-151);ctx.lineTo(19,-164);ctx.quadraticCurveTo(7,-174,-7,-167);ctx.quadraticCurveTo(-18,-162,-22,-148);ctx.closePath();ctx.fill();
- ctx.beginPath();ctx.moveTo(-24,-166);ctx.lineTo(-34,-151);ctx.lineTo(-23,-155);ctx.fill();ctx.beginPath();ctx.moveTo(16,-184);ctx.quadraticCurveTo(29,-188,30,-174);ctx.lineTo(18,-177);ctx.fill();
- ctx.strokeStyle='#ffffff35';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-15,-181);ctx.quadraticCurveTo(-2,-192,12,-181);ctx.moveTo(-5,-176);ctx.lineTo(7,-183);ctx.stroke();
- // Brows, two eyes, eyelids and pupils
- ctx.strokeStyle='#38252a';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(-18,-162);ctx.lineTo(-6,-164);ctx.moveTo(5,-164);ctx.lineTo(18,-162);ctx.stroke();
- ctx.fillStyle='#fff4e9';ctx.beginPath();ctx.ellipse(-12,-155,5.5,4,0,0,Math.PI*2);ctx.ellipse(12,-155,5.5,4,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#24202a';ctx.beginPath();ctx.arc(-10,-155,2.4,0,Math.PI*2);ctx.arc(14,-155,2.4,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#70463d';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(-18,-150);ctx.quadraticCurveTo(-12,-147,-6,-150);ctx.moveTo(6,-150);ctx.quadraticCurveTo(12,-147,18,-150);ctx.stroke();
- // Nose bridge, nostrils, cheek lines and mouth
- ctx.strokeStyle='#9a6653';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(1,-153);ctx.lineTo(-1,-143);ctx.quadraticCurveTo(1,-140,5,-143);ctx.stroke();
- ctx.fillStyle='#70463d';ctx.beginPath();ctx.arc(0,-141,1.4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-7,-134);ctx.quadraticCurveTo(0,-130,8,-135);ctx.stroke();
- ctx.strokeStyle='#ffffff44';ctx.beginPath();ctx.moveTo(-19,-145);ctx.lineTo(-15,-140);ctx.moveTo(19,-145);ctx.lineTo(15,-140);ctx.stroke();
- // Headband and tied tails
- rr(-27,-177,54,6,3,f.accent);ctx.fillStyle=f.accent;ctx.beginPath();ctx.moveTo(24,-175);ctx.lineTo(43,-168);ctx.lineTo(27,-165);ctx.fill();
- ctx.strokeStyle='#fff9';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(28,-80);ctx.lineTo(38,-80);ctx.moveTo(-38,-80);ctx.lineTo(-28,-80);ctx.stroke();
+ // Shoulder/sleeve edges and arm contour highlights
+ ctx.strokeStyle=f.accent;ctx.lineWidth=3;ctx.beginPath();ctx.arc(-31,-148,12,.1,1.25);ctx.arc(31,-148,12,1.9,3.05);ctx.stroke();
+ // Head: realistic smaller adult proportions, jaw, cheekbones and ears
+ ctx.save();ctx.translate(0,-194);ctx.scale(.78,.82);ctx.translate(0,194);
+ const head=ctx.createRadialGradient(-9,-211,4,0,-196,32);head.addColorStop(0,light);head.addColorStop(.68,skin);head.addColorStop(1,shadow);
+ ctx.fillStyle=head;ctx.beginPath();ctx.moveTo(-22,-222);ctx.quadraticCurveTo(-27,-205,-20,-184);ctx.quadraticCurveTo(-14,-170,0,-169);ctx.quadraticCurveTo(14,-170,20,-184);ctx.quadraticCurveTo(27,-205,22,-222);ctx.quadraticCurveTo(12,-235,0,-234);ctx.quadraticCurveTo(-14,-235,-22,-222);ctx.fill();
+ ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-23,-203,5,8,0,0,Math.PI*2);ctx.ellipse(23,-203,5,8,0,0,Math.PI*2);ctx.fill();
+ // Hairline, swept hair and sideburns
+ ctx.fillStyle=f.hair;ctx.beginPath();ctx.moveTo(-24,-213);ctx.quadraticCurveTo(-31,-241,-8,-240);ctx.quadraticCurveTo(13,-245,24,-228);ctx.quadraticCurveTo(29,-218,24,-205);ctx.lineTo(17,-218);ctx.quadraticCurveTo(4,-226,-8,-218);ctx.quadraticCurveTo(-18,-214,-20,-199);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-22,-218);ctx.lineTo(-32,-198);ctx.lineTo(-20,-204);ctx.moveTo(17,-233);ctx.quadraticCurveTo(31,-233,29,-216);ctx.lineTo(18,-222);ctx.fill();
+ ctx.strokeStyle='#ffffff35';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-15,-232);ctx.quadraticCurveTo(-2,-241,12,-231);ctx.stroke();
+ // Brow ridge and eyes
+ ctx.strokeStyle='#38252a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-17,-211);ctx.lineTo(-5,-213);ctx.moveTo(5,-213);ctx.lineTo(17,-211);ctx.stroke();
+ ctx.fillStyle='#f8eee4';ctx.beginPath();ctx.ellipse(-11,-204,5,3.2,0,0,Math.PI*2);ctx.ellipse(11,-204,5,3.2,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#28212a';ctx.beginPath();ctx.arc(-10,-204,2,0,Math.PI*2);ctx.arc(12,-204,2,0,Math.PI*2);ctx.fill();
+ // Nose bridge, nostrils, cheek and mouth definition
+ ctx.strokeStyle='#95634f';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(1,-203);ctx.lineTo(-1,-191);ctx.quadraticCurveTo(2,-188,5,-191);ctx.moveTo(-7,-181);ctx.quadraticCurveTo(0,-177,8,-182);ctx.stroke();
+ ctx.strokeStyle='#ffffff40';ctx.beginPath();ctx.moveTo(-18,-194);ctx.lineTo(-14,-188);ctx.moveTo(18,-194);ctx.lineTo(14,-188);ctx.stroke();
+ // Headband and tied strip
+ ctx.fillStyle=f.accent;ctx.beginPath();ctx.roundRect(-24,-226,48,5,2);ctx.fill();ctx.beginPath();ctx.moveTo(22,-224);ctx.lineTo(40,-216);ctx.lineTo(25,-214);ctx.fill();
  ctx.restore();
- if(f.state==='hurt'){ctx.globalAlpha=.22;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,-155,34,39,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
+ if(f.state==='hurt'){ctx.globalAlpha=.16;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,-205,31,38,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
  ctx.restore();
- if(special){ctx.save();let aura=ctx.createRadialGradient(f.x+f.face*35,f.y-105,5,f.x+f.face*35,f.y-105,82);aura.addColorStop(0,f.accent+'aa');aura.addColorStop(1,f.accent+'00');ctx.fillStyle=aura;ctx.beginPath();ctx.arc(f.x+f.face*35,f.y-105,82,0,Math.PI*2);ctx.fill();ctx.strokeStyle=f.accent;ctx.lineWidth=5;ctx.beginPath();ctx.arc(f.x+f.face*38,f.y-105,39+Math.sin(f.anim)*8,0,Math.PI*2);ctx.stroke();ctx.restore();}
+ if(special){ctx.save();const aura=ctx.createRadialGradient(f.x+f.face*38,f.y-125,5,f.x+f.face*38,f.y-125,85);aura.addColorStop(0,f.accent+'aa');aura.addColorStop(1,f.accent+'00');ctx.fillStyle=aura;ctx.beginPath();ctx.arc(f.x+f.face*38,f.y-125,85,0,Math.PI*2);ctx.fill();ctx.strokeStyle=f.accent;ctx.lineWidth=5;ctx.beginPath();ctx.arc(f.x+f.face*42,f.y-125,42+Math.sin(f.anim)*8,0,Math.PI*2);ctx.stroke();ctx.restore();}
 }
 function burst(x,y,color){for(let i=0;i<14;i++)particles.push({x,y,vx:(Math.random()-.5)*8,vy:(Math.random()-.8)*8,life:25,color});}
 function beginAttack(f,type){if(f.cool>0||f.stun>0||f.block||f.attack>0)return;if(type==='special'){if(f.energy<35)return;f.energy-=35;}f.kind=type;f.state=type;f.attack=type==='special'?390:type==='kick'?280:220;f.cool=type==='special'?850: type==='kick'?520:390;f.hitDone=false;}
