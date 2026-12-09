@@ -635,8 +635,37 @@ function init3D(){
 }
 function make3DModel(f){
  const T=window.THREE,root=new T.Group();threeScene.add(root);
- const mat=(color,rough=.68,metal=0)=>new T.MeshStandardMaterial({color,roughness:rough,metalness:metal});
- const skin=mat(f.skin,.72),skinLight=mat(f.skin,.58),hair=mat(f.hair,.82),shirt=mat(f.shirt,.62),pants=mat(f.pants,.8),accent=mat(f.accent,.42,.12),dark=mat('#171b25'),white=mat('#eee9dc'),eye=mat('#f7f2e9'),black=mat('#171018');
+ // Texturas procedurales locales: no dependen de imágenes externas ni de descargas.
+ function surfaceTexture(kind){
+  try{
+   const cv=document.createElement('canvas');cv.width=256;cv.height=256;
+   const cx=cv.getContext('2d'),img=cx.createImageData(256,256);
+   for(let p=0;p<img.data.length;p+=4){
+    const n=Math.random(),v=kind==='skin'?238+Math.floor(n*17):kind==='fabric'?226+Math.floor(n*29):kind==='leather'?218+Math.floor(n*30):230+Math.floor(n*25);
+    img.data[p]=v;img.data[p+1]=v;img.data[p+2]=v;img.data[p+3]=255;
+   }
+   cx.putImageData(img,0,0);
+   if(kind==='fabric'){
+    cx.globalAlpha=.16;cx.strokeStyle='#555';cx.lineWidth=1;
+    for(let i=0;i<256;i+=4){cx.beginPath();cx.moveTo(i,0);cx.lineTo(i,256);cx.stroke();cx.beginPath();cx.moveTo(0,i);cx.lineTo(256,i);cx.stroke();}
+    cx.globalAlpha=.2;cx.strokeStyle='#fff';cx.lineWidth=2;
+    for(let y=8;y<256;y+=32){cx.beginPath();cx.moveTo(0,y);cx.lineTo(256,y);cx.stroke();}
+   }else if(kind==='skin'){
+    cx.globalAlpha=.18;cx.fillStyle='#777';
+    for(let i=0;i<420;i++){const x=Math.random()*256,y=Math.random()*256,r=.25+Math.random()*.65;cx.beginPath();cx.arc(x,y,r,0,Math.PI*2);cx.fill();}
+   }else if(kind==='leather'){
+    cx.globalAlpha=.18;cx.strokeStyle='#555';cx.lineWidth=1;
+    for(let i=0;i<80;i++){const x=Math.random()*256,y=Math.random()*256;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+8+Math.random()*18,y-4+Math.random()*8);cx.stroke();}
+   }else{
+    cx.globalAlpha=.2;cx.strokeStyle='#fff';cx.lineWidth=2;
+    for(let y=10;y<256;y+=18){cx.beginPath();cx.moveTo(0,y);cx.lineTo(256,y);cx.stroke();}
+   }
+   const tex=new T.CanvasTexture(cv);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(2,2);tex.anisotropy=threeRenderer.capabilities.getMaxAnisotropy();tex.needsUpdate=true;return tex;
+  }catch(err){console.warn('Textura procedural no disponible:',err);return null;}
+ }
+ const skinTex=surfaceTexture('skin'),fabricTex=surfaceTexture('fabric'),hairTex=surfaceTexture('hair'),leatherTex=surfaceTexture('leather');
+ const mat=(color,rough=.68,metal=0,tex=null,bump=.035)=>new T.MeshStandardMaterial({color,roughness:rough,metalness:metal,map:tex||undefined,bumpMap:tex||undefined,bumpScale:bump});
+ const skin=mat(f.skin,.82,0,skinTex,.045),skinLight=mat(f.skin,.76,0,skinTex,.025),hair=mat(f.hair,.9,0,hairTex,.06),shirt=mat(f.shirt,.88,0,fabricTex,.055),pants=mat(f.pants,.94,0,fabricTex,.075),accent=mat(f.accent,.52,.08,leatherTex,.035),dark=mat('#171b25',.86,0,leatherTex,.025),white=mat('#eee9dc',.9,0,fabricTex,.025),eye=mat('#f7f2e9',.3),black=mat('#171018',.45);
  const sphereGeo=new T.SphereGeometry(1,18,14);
  function orb(parent,m,x,y,z,sx,sy,sz){const o=new T.Mesh(sphereGeo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o;}
  function bone(parent,m,r){const o=new T.Mesh(new T.CylinderGeometry(r*.78,r,1,12),m);parent.add(o);return o;}
