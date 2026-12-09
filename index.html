@@ -302,9 +302,10 @@ function fighter(f){
  // ---------- postura base: guardia de artes marciales ----------
  let crouch=15+breath*1.3,hipDX=breath*1.2,lean=.13+breath*.008,tw=.4;
  const crouching=!!f.crouching&&!air&&!hurt;
- if(crouching){crouch+=27;lean=.22;tw=.3;fh=[25,-28];bh=[17,-25];}
+ if(crouching){crouch+=27;lean=.22;tw=.3;}
  let ffx=31,bfx=-27,ffy=-FOOT,bfy=-FOOT;      // pies (x respecto al luchador, y absoluta)
  let fh=[36,-18],bh=[28,-15];                  // manos relativas a cada hombro
+ if(crouching){fh=[25,-28];bh=[17,-25];}
  let headTilt=.05,mouth=0,eyeShut=false;
  if(walking){crouch+=Math.abs(wc)*2.5;ffx=24+ws*25;bfx=-24-ws*25;ffy=-FOOT-Math.max(0,wc)*13;bfy=-FOOT-Math.max(0,-wc)*13;tw=.4+ws*.08;fh=[36+ws*3,-18];bh=[28-ws*3,-15];}
  if(air){crouch=0;ffx=24;bfx=-14;lean=.06;}
