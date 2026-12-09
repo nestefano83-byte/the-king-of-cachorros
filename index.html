@@ -208,66 +208,72 @@ function fighter(f){
  ctx.save();
  const lean=punch||special?-.045*strike:kick?-.075*strike:hurt?.10*reaction:f.state==='jump'?.025:0;
  ctx.translate(f.x+(hurt?-f.face*reaction*4:0),f.y+bob);ctx.rotate(lean);ctx.scale(f.face,1);
- // Ground contact and a believable human silhouette, from head to feet.
- ctx.globalAlpha=.38;ctx.fillStyle='#050812';ctx.beginPath();ctx.ellipse(0,2,36,7,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ // Perfil lateral: el cuerpo se estrecha en profundidad y las piernas quedan escalonadas.
+ ctx.globalAlpha=.38;ctx.fillStyle='#050812';ctx.beginPath();ctx.ellipse(0,2,29,7,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
  const stride=walk*7, lift=kick?54*strike:0;
- // Back leg: hip, thigh, knee, calf, ankle and shoe are separate but aligned.
- segment(-11,-79,-17+stride,-43,25,18,'#182236',f.pants);
- joint(-17+stride,-43,8,f.pants);
- segment(-17+stride,-43,-20+stride,-13,16,12,'#202b40','#667087');
- shoe(-23+stride,-8,-1);
- // Front leg; kick extends from the hip and bends slightly at the knee.
- segment(11,-79,17-stride*.45,-43-lift,25,18,'#182236',f.pants);
- joint(17-stride*.45,-43-lift,8,f.pants);
- segment(17-stride*.45,-43-lift,25+lift*.28,-13-lift,16,12,'#202b40','#667087');
- shoe(28+lift*.28,-8-lift,-1);
+ // Pierna posterior, ligeramente retrasada respecto a la pierna adelantada.
+ segment(-8,-79,-17+stride,-43,19,17,'#182236',f.pants);
+ joint(-17+stride,-43,7,f.pants);
+ segment(-17+stride,-43,-22+stride,-13,14,11,'#202b40','#667087');
+ shoe(-25+stride,-8,-1);
+ // Pierna adelantada hacia el rival: rodilla y pie visibles de lado.
+ segment(9,-79,17-stride*.45,-43-lift,22,17,'#182236',f.pants);
+ joint(17-stride*.45,-43-lift,7,f.pants);
+ segment(17-stride*.45,-43-lift,29+lift*.28,-13-lift,14,11,'#202b40','#667087');
+ shoe(31+lift*.28,-8-lift,-1);
  // Trouser seams and knee panels follow the leg shape.
  ctx.strokeStyle='#ffffff38';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-15,-72);ctx.lineTo(-17+stride,-49);ctx.moveTo(15,-72);ctx.lineTo(17-stride*.45,-49-lift);ctx.stroke();
  ctx.fillStyle=f.accent;ctx.beginPath();ctx.roundRect(-25+stride,-47,16,5,2);ctx.roundRect(9-stride*.45,-47-lift,16,5,2);ctx.fill();
- // Pelvis and waist, naturally connected to the legs and torso.
- ctx.fillStyle=grad(-24,-100,48,32,'#101827',f.pants,'#101827');
- ctx.beginPath();ctx.moveTo(-22,-91);ctx.quadraticCurveTo(-24,-78,-17,-69);ctx.quadraticCurveTo(0,-63,17,-69);ctx.quadraticCurveTo(24,-78,22,-91);ctx.lineTo(15,-99);ctx.lineTo(-15,-99);ctx.closePath();ctx.fill();ctx.strokeStyle='#101827';ctx.lineWidth=2;ctx.stroke();
+ // Cadera de tres cuartos lateral, alineada con la postura de combate.
+ ctx.fillStyle=grad(-18,-100,38,32,'#101827',f.pants,'#101827');
+ ctx.beginPath();ctx.moveTo(-15,-91);ctx.quadraticCurveTo(-18,-78,-10,-69);ctx.quadraticCurveTo(5,-63,18,-70);ctx.quadraticCurveTo(22,-80,17,-91);ctx.lineTo(11,-99);ctx.lineTo(-10,-99);ctx.closePath();ctx.fill();ctx.strokeStyle='#101827';ctx.lineWidth=2;ctx.stroke();
  // Rear arm is drawn behind the torso, with natural upper-arm and forearm lengths.
  const backSwing=walk*3;
  segment(-29,-151,-39,-119+backSwing,17,14,skin,light);joint(-39,-119+backSwing,6,skin);
  segment(-39,-119+backSwing,-42,-91+backSwing,13,10,skin,light);glove(-44,-87+backSwing,-.12);
- // Torso: broad but natural shoulders, slight taper at waist, clean outer contour.
- const torso=grad(-34,-166,68,99,'#111a2b',f.shirt,'#111827');
+ // Torso orientado hacia el rival: hombro delantero adelantado y pecho de canto.
+ const torso=grad(-23,-166,47,99,'#111a2b',f.shirt,'#111827');
  ctx.fillStyle=torso;ctx.beginPath();
- ctx.moveTo(-12,-164);ctx.quadraticCurveTo(-25,-166,-35,-154);
- ctx.quadraticCurveTo(-39,-146,-34,-133);ctx.lineTo(-27,-111);
- ctx.quadraticCurveTo(-24,-99,-20,-91);ctx.quadraticCurveTo(-12,-86,0,-87);
- ctx.quadraticCurveTo(12,-86,20,-91);ctx.quadraticCurveTo(24,-99,27,-111);
- ctx.lineTo(34,-133);ctx.quadraticCurveTo(39,-146,35,-154);
- ctx.quadraticCurveTo(25,-166,12,-164);ctx.quadraticCurveTo(0,-157,-12,-164);ctx.closePath();ctx.fill();
+ ctx.moveTo(-8,-164);ctx.quadraticCurveTo(-20,-166,-24,-153);
+ ctx.quadraticCurveTo(-27,-144,-20,-132);ctx.lineTo(-13,-111);
+ ctx.quadraticCurveTo(-12,-99,-14,-91);ctx.quadraticCurveTo(-3,-86,13,-89);
+ ctx.quadraticCurveTo(22,-99,20,-112);ctx.lineTo(23,-136);
+ ctx.quadraticCurveTo(27,-150,16,-160);ctx.quadraticCurveTo(3,-166,-8,-164);ctx.closePath();ctx.fill();
  ctx.strokeStyle='#090f1c';ctx.lineWidth=2.5;ctx.stroke();
- // Soft cloth shading and a few folds, not exaggerated drawn muscles.
- ctx.fillStyle='#ffffff18';ctx.beginPath();ctx.ellipse(-15,-143,12,13,-.25,0,Math.PI*2);ctx.ellipse(15,-143,12,13,.25,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#0b142455';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-151);ctx.lineTo(0,-105);ctx.moveTo(-25,-122);ctx.quadraticCurveTo(-19,-114,-22,-103);ctx.moveTo(25,-122);ctx.quadraticCurveTo(19,-114,22,-103);ctx.stroke();
- ctx.strokeStyle='#ffffff35';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-29,-147);ctx.quadraticCurveTo(-22,-154,-15,-153);ctx.moveTo(29,-147);ctx.quadraticCurveTo(22,-154,15,-153);ctx.stroke();
- // Shirt collar, side piping, belt and fabric seams.
- ctx.fillStyle=f.accent;ctx.beginPath();ctx.moveTo(-12,-164);ctx.lineTo(0,-149);ctx.lineTo(12,-164);ctx.lineTo(7,-137);ctx.lineTo(0,-143);ctx.lineTo(-7,-137);ctx.closePath();ctx.fill();
- ctx.strokeStyle='#ffffff70';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-29,-132);ctx.lineTo(-22,-96);ctx.moveTo(29,-132);ctx.lineTo(22,-96);ctx.stroke();
- ctx.fillStyle='#111827';ctx.beginPath();ctx.roundRect(-22,-94,44,8,3);ctx.fill();ctx.fillStyle=f.accent;ctx.beginPath();ctx.roundRect(-6,-96,12,12,2);ctx.fill();ctx.fillStyle='#f5dfa4';ctx.fillRect(-2,-92,4,4);
- // Neck joins shoulders to jaw.
- ctx.fillStyle=grad(-9,-183,18,27,dark,skin,'#704a3d');ctx.beginPath();ctx.roundRect(-8,-181,16,25,5);ctx.fill();
- // Head: smaller adult head with a clear jawline, ears and facial features.
- const face=ctx.createRadialGradient(-8,-207,3,0,-198,28);face.addColorStop(0,light);face.addColorStop(.7,skin);face.addColorStop(1,dark);
- ctx.fillStyle=face;ctx.beginPath();ctx.moveTo(-18,-222);ctx.quadraticCurveTo(-23,-211,-19,-191);ctx.quadraticCurveTo(-15,-177,0,-175);ctx.quadraticCurveTo(15,-177,19,-191);ctx.quadraticCurveTo(23,-211,18,-222);ctx.quadraticCurveTo(9,-232,0,-232);ctx.quadraticCurveTo(-10,-232,-18,-222);ctx.fill();
+ // Volumen lateral de costillas y tela: no se dibuja el pecho frontal simétrico.
+ ctx.fillStyle='#ffffff18';ctx.beginPath();ctx.ellipse(7,-143,10,16,-.12,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#0b142455';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(9,-151);ctx.quadraticCurveTo(4,-129,12,-105);ctx.moveTo(-18,-128);ctx.quadraticCurveTo(-10,-115,-14,-102);ctx.stroke();
+ ctx.strokeStyle='#ffffff35';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-20,-147);ctx.quadraticCurveTo(-11,-155,-4,-153);ctx.stroke();
+ // Cuello de uniforme, costura lateral y cinturón visto desde el costado.
+ ctx.fillStyle=f.accent;ctx.beginPath();ctx.moveTo(-9,-164);ctx.lineTo(8,-151);ctx.lineTo(16,-163);ctx.lineTo(11,-137);ctx.lineTo(2,-143);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#ffffff70';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-19,-132);ctx.lineTo(-13,-96);ctx.moveTo(19,-132);ctx.lineTo(15,-96);ctx.stroke();
+ ctx.fillStyle='#111827';ctx.beginPath();ctx.roundRect(-16,-94,34,8,3);ctx.fill();ctx.fillStyle=f.accent;ctx.beginPath();ctx.roundRect(3,-96,9,12,2);ctx.fill();ctx.fillStyle='#f5dfa4';ctx.fillRect(6,-92,3,4);
+ // Cuello girado de lado y conectado a la mandíbula.
+ ctx.fillStyle=grad(-8,-183,19,27,dark,skin,'#704a3d');ctx.beginPath();ctx.moveTo(-8,-181);ctx.lineTo(9,-181);ctx.lineTo(13,-158);ctx.lineTo(-5,-157);ctx.closePath();ctx.fill();
+ // Cabeza en perfil real: frente, nariz y barbilla apuntan hacia el oponente.
+ const face=ctx.createRadialGradient(5,-207,3,2,-198,27);face.addColorStop(0,light);face.addColorStop(.72,skin);face.addColorStop(1,dark);
+ ctx.fillStyle=face;ctx.beginPath();ctx.moveTo(-13,-222);ctx.quadraticCurveTo(-19,-213,-15,-194);ctx.quadraticCurveTo(-12,-179,1,-176);
+ ctx.quadraticCurveTo(12,-176,17,-188);ctx.lineTo(24,-194);ctx.quadraticCurveTo(27,-198,19,-201);
+ ctx.lineTo(18,-216);ctx.quadraticCurveTo(10,-232,-2,-232);ctx.quadraticCurveTo(-10,-232,-13,-222);ctx.fill();
  ctx.strokeStyle='#3d2926';ctx.lineWidth=1.5;ctx.stroke();
- ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-19,-201,4,7,0,0,Math.PI*2);ctx.ellipse(19,-201,4,7,0,0,Math.PI*2);ctx.fill();
- // Hair shape and hairline.
- ctx.fillStyle=f.hair;ctx.beginPath();ctx.moveTo(-20,-214);ctx.quadraticCurveTo(-25,-237,-7,-238);ctx.quadraticCurveTo(12,-241,21,-225);ctx.lineTo(17,-211);ctx.quadraticCurveTo(7,-222,-3,-219);ctx.quadraticCurveTo(-13,-219,-18,-207);ctx.closePath();ctx.fill();
- ctx.beginPath();ctx.moveTo(-18,-220);ctx.lineTo(-26,-201);ctx.lineTo(-17,-207);ctx.moveTo(14,-235);ctx.quadraticCurveTo(27,-230,23,-213);ctx.lineTo(17,-218);ctx.fill();
- ctx.strokeStyle='#ffffff35';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-12,-231);ctx.quadraticCurveTo(0,-238,11,-229);ctx.stroke();
- // Brows, eyes, nose and mouth aligned on the face.
- ctx.strokeStyle='#35252a';ctx.lineWidth=2.3;ctx.beginPath();ctx.moveTo(-13,-207);ctx.lineTo(-4,-208);ctx.moveTo(4,-208);ctx.lineTo(13,-207);ctx.stroke();
- ctx.fillStyle='#f7eee6';ctx.beginPath();ctx.ellipse(-9,-201,4,2.5,0,0,Math.PI*2);ctx.ellipse(9,-201,4,2.5,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#26202a';ctx.beginPath();ctx.arc(-8,-201,1.5,0,Math.PI*2);ctx.arc(10,-201,1.5,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#95634f';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(1,-201);ctx.lineTo(-1,-190);ctx.quadraticCurveTo(2,-188,4,-190);ctx.moveTo(-6,-182);ctx.quadraticCurveTo(0,-179,7,-183);ctx.stroke();
- ctx.fillStyle='#ffffff22';ctx.beginPath();ctx.ellipse(-12,-190,5,2,-.2,0,Math.PI*2);ctx.ellipse(12,-190,5,2,.2,0,Math.PI*2);ctx.fill();
- // Headband and tied end.
- ctx.fillStyle=f.accent;ctx.beginPath();ctx.roundRect(-20,-222,40,4,2);ctx.fill();ctx.beginPath();ctx.moveTo(19,-220);ctx.lineTo(33,-213);ctx.lineTo(21,-212);ctx.fill();
+ // Una oreja visible; la cara queda orientada hacia +X (dirección del rival).
+ ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-12,-201,4,7,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#9a6651';ctx.lineWidth=1;ctx.beginPath();ctx.arc(-12,-201,2, -.9,1.1);ctx.stroke();
+ // Cabello con nuca y flequillo lateral.
+ ctx.fillStyle=f.hair;ctx.beginPath();ctx.moveTo(-15,-211);ctx.quadraticCurveTo(-21,-235,-5,-238);
+ ctx.quadraticCurveTo(13,-242,20,-225);ctx.lineTo(19,-213);ctx.quadraticCurveTo(9,-222,3,-218);
+ ctx.quadraticCurveTo(-3,-213,-8,-205);ctx.lineTo(-12,-207);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-14,-219);ctx.lineTo(-23,-205);ctx.lineTo(-14,-210);ctx.fill();
+ ctx.strokeStyle='#ffffff35';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-8,-231);ctx.quadraticCurveTo(5,-239,14,-228);ctx.stroke();
+ // Un solo ojo visible, ceja lateral, puente nasal y boca de perfil.
+ ctx.strokeStyle='#35252a';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(7,-207);ctx.lineTo(15,-205);ctx.stroke();
+ ctx.fillStyle='#f7eee6';ctx.beginPath();ctx.ellipse(12,-201,3.7,2.6,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#26202a';ctx.beginPath();ctx.arc(13,-201,1.5,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#95634f';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(18,-201);ctx.lineTo(24,-196);ctx.lineTo(19,-193);ctx.moveTo(8,-183);ctx.quadraticCurveTo(14,-180,20,-185);ctx.stroke();
+ ctx.fillStyle='#ffffff22';ctx.beginPath();ctx.ellipse(2,-190,5,2,-.2,0,Math.PI*2);ctx.fill();
+ // Banda y cinta posterior, sin cruzar la cara.
+ ctx.fillStyle=f.accent;ctx.beginPath();ctx.moveTo(-15,-222);ctx.quadraticCurveTo(1,-227,19,-220);ctx.lineTo(18,-216);ctx.quadraticCurveTo(1,-222,-14,-217);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-13,-220);ctx.lineTo(-29,-212);ctx.lineTo(-17,-211);ctx.fill();
  // Front arm: shoulder, upper arm, elbow, forearm and fist in articulated poses.
  if(f.block){
    segment(29,-151,36,-177,16,13,skin,light);joint(36,-177,6,skin);
