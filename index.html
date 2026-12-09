@@ -100,12 +100,74 @@ const stagePhotos=[
  {name:'MACHU PICCHU — CUSCO, PERÚ',credit:'Foto: Brian Jeffery Beggerly · CC BY 2.0',url:'https://commons.wikimedia.org/wiki/Special:FilePath/Panoramic_view_of_Machu_Picchu.jpg?width=1920'}
 ];
 const stageImages=stagePhotos.map(s=>{const im=new Image();im.decoding='async';im.src=s.url;return im;});
+function drawArenaGround(index){
+ const top=398;
+ const base=ctx.createLinearGradient(0,top,0,540);
+ if(index===0){base.addColorStop(0,'#41464b');base.addColorStop(.45,'#292f36');base.addColorStop(1,'#171d25');}
+ else if(index===1){base.addColorStop(0,'#aaa18d');base.addColorStop(.5,'#777365');base.addColorStop(1,'#49483f');}
+ else{base.addColorStop(0,'#a77b4e');base.addColorStop(.45,'#805c3d');base.addColorStop(1,'#49382c');}
+ ctx.fillStyle=base;ctx.fillRect(0,top,960,142);
+ // A visible fighting surface with perspective converging toward the horizon.
+ ctx.strokeStyle=index===0?'#aeb7c2':index===1?'#d5c9ad':'#d1a477';
+ ctx.lineWidth=1.5;ctx.globalAlpha=.48;
+ for(let i=-8;i<=8;i++){
+  const x=480+i*48;
+  ctx.beginPath();ctx.moveTo(480+(x-480)*.12,top);ctx.lineTo(x*1.9-432,540);ctx.stroke();
+ }
+ for(let r=0;r<6;r++){const y=top+8+r*r*4.2;ctx.globalAlpha=.18+r*.045;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(960,y);ctx.stroke();}
+ ctx.globalAlpha=1;
+ if(index===0){
+  // Shibuya asphalt: road paint, tar repairs, cracks and aggregate.
+  ctx.fillStyle='#d9d9d2';ctx.globalAlpha=.82;
+  ctx.beginPath();ctx.moveTo(72,top+4);ctx.lineTo(96,top+4);ctx.lineTo(235,540);ctx.lineTo(190,540);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(866,top+4);ctx.lineTo(889,top+4);ctx.lineTo(770,540);ctx.lineTo(725,540);ctx.closePath();ctx.fill();
+  ctx.globalAlpha=1;
+  for(let i=0;i<12;i++){const y=414+i*11,w=13+i*2;ctx.fillStyle='#e7e5d8';ctx.globalAlpha=.65;ctx.fillRect(468-w/2,y,w,4+i*.25);}
+  ctx.globalAlpha=1;
+  for(let i=0;i<70;i++){const x=(i*139+31)%960,y=405+(i*53%132);ctx.fillStyle=i%3?'#090e14':'#c1c5c8';ctx.globalAlpha=.24;ctx.fillRect(x,y,2+i%3,1+i%2);}
+  ctx.globalAlpha=1;
+  ctx.strokeStyle='#111820';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(260,446);ctx.lineTo(275,453);ctx.lineTo(269,464);ctx.lineTo(285,474);ctx.moveTo(690,480);ctx.lineTo(678,490);ctx.lineTo(685,503);ctx.stroke();
+ }else if(index===1){
+  // Fushimi Inari stone walkway: large worn slabs and dark moss-filled joints.
+  for(let row=0;row<6;row++){
+   const y=top+4+row*24,depth=1+row*.14,offset=row%2?42:0;
+   for(let col=-1;col<11;col++){
+    const x=col*104-offset,w=94*depth,h=17+row*1.2;
+    ctx.fillStyle=(row+col)%3===0?'#bdb39c':(row+col)%3===1?'#918a78':'#a59b84';
+    ctx.beginPath();ctx.moveTo(x,y+2);ctx.lineTo(x+w,y);ctx.lineTo(x+w+5,y+h);ctx.lineTo(x-3,y+h+2);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#343b32';ctx.lineWidth=2+row*.15;ctx.stroke();
+    ctx.strokeStyle='#69724c';ctx.lineWidth=2;ctx.globalAlpha=.75;ctx.beginPath();ctx.moveTo(x+12,y+h-2);ctx.lineTo(x+30,y+h-1);ctx.stroke();ctx.globalAlpha=1;
+   }
+  }
+  ctx.fillStyle='#d8cfb5';ctx.globalAlpha=.15;ctx.fillRect(0,top,960,142);ctx.globalAlpha=1;
+ }else{
+  // Machu Picchu: compact ochre soil, embedded stones, pebbles and shallow ruts.
+  for(let row=0;row<5;row++){
+   const y=top+7+row*27,scale=1+row*.22;
+   for(let col=-1;col<13;col++){
+    const x=col*79+(row%2)*32,ww=(30+(col*7%17))*scale,hh=8+row*1.7;
+    ctx.fillStyle=(row+col)%3===0?'#c09a6d':(row+col)%3===1?'#62513f':'#92704e';
+    ctx.beginPath();ctx.moveTo(x,y+3);ctx.lineTo(x+ww*.35,y);ctx.lineTo(x+ww,y+4);ctx.lineTo(x+ww*.86,y+hh);ctx.lineTo(x+4,y+hh+2);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#49392c';ctx.lineWidth=1.4;ctx.stroke();
+   }
+  }
+  for(let i=0;i<150;i++){const x=(i*67+19)%960,y=405+(i*47%130),r=1+i%3;ctx.fillStyle=i%2?'#d6b18a':'#40362c';ctx.globalAlpha=.36;ctx.beginPath();ctx.ellipse(x,y,r*1.5,r,0,0,Math.PI*2);ctx.fill();}
+  ctx.globalAlpha=1;
+  ctx.strokeStyle='#57412f';ctx.lineWidth=3;ctx.globalAlpha=.4;ctx.beginPath();ctx.moveTo(120,438);ctx.quadraticCurveTo(190,457,245,450);ctx.moveTo(700,494);ctx.quadraticCurveTo(780,480,845,505);ctx.stroke();ctx.globalAlpha=1;
+ }
+ // Contact-level light and dark edge make the floor read as a solid surface.
+ const shade=ctx.createLinearGradient(0,top,0,540);
+ shade.addColorStop(0,'#ffffff08');shade.addColorStop(1,'#05080d55');
+ ctx.fillStyle=shade;ctx.fillRect(0,top,960,142);
+ ctx.fillStyle=index===1?'#d9c9a4':index===2?'#d6a979':'#c6d0d8';
+ ctx.globalAlpha=.7;ctx.fillRect(0,top,960,3);ctx.globalAlpha=1;
+}
 function background(){
  const index=arenaIndex%stagePhotos.length,photo=stagePhotos[index],im=stageImages[index];
  const center=(p1.x+p2.x)*.5;
  const cameraShift=(center-480)*.022;
  const drift=Math.sin(last*.00022)*5;
- if(!im.complete||!im.naturalWidth){backgroundFallback();return;}
+ if(!im.complete||!im.naturalWidth){backgroundFallback();drawArenaGround(index);return;}
  const sw=im.naturalWidth,sh=im.naturalHeight,scale=Math.max(960/sw,442/sh)*1.055;
  const dw=sw*scale,dh=sh*scale,dx=(960-dw)/2-cameraShift+drift,dy=(442-dh)/2;
  ctx.save();
@@ -178,7 +240,7 @@ function background(){
  mist.addColorStop(0,'#d8e3e900');mist.addColorStop(.65,'#d8e3e91c');mist.addColorStop(1,'#d8e3e900');
  ctx.fillStyle=mist;ctx.fillRect(0,390,960,55);
  ctx.fillStyle='#e5d1a3';ctx.globalAlpha=.65;ctx.fillRect(0,405,960,2);ctx.globalAlpha=1;
- // Location plaque and image attribution remain legible above the scene.
+ // Reinforce the arena-specific material with clearly visible ground detail.\n drawArenaGround(index);\n // Location plaque and image attribution remain legible above the scene.
  rr(285,16,390,38,10,'#07101ddd');
  ctx.strokeStyle='#e8c98a';ctx.lineWidth=1.4;ctx.strokeRect(285,16,390,38);
  label(photo.name,480,40,15,'#fff0c8');
