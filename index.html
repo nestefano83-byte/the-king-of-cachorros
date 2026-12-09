@@ -747,6 +747,7 @@ function make3DModel(f){
  root.userData={legs,arms,torso,headGroup,pelvis,shadow,style:f.style};
  return root;
 }
+function setBone(o,a,b,z){const T=window.THREE;const A=new T.Vector3(a[0],a[1],z),B=new T.Vector3(b[0],b[1],z),d=new T.Vector3().subVectors(B,A);o.position.copy(A).add(B).multiplyScalar(.5);o.scale.y=d.length();o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());}
 function pose3D(root,f){
  const T=window.THREE,u=root.userData,st=f.state,air=f.y<floor-3;
  const phase=f.attack>0?1-f.attack/(f.attackTotal||f.attack):0;
