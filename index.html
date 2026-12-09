@@ -43,7 +43,7 @@ window.__threeLoadPromise=new Promise(resolve=>{
   if(window.THREE){resolve(true);return;}
   if(index>=sources.length){resolve(false);return;}
   const script=document.createElement('script');
-  script.src=sources[index++];script.onload=()=>resolve(!!window.THREE);script.onerror=loadNext;
+  script.src=sources[index++];script.onload=()=>{if(window.THREE)resolve(true);else loadNext();};script.onerror=loadNext;
   document.head.appendChild(script);
  }
  loadNext();
@@ -648,8 +648,15 @@ function init3D(){
   threeScene.add(new T.HemisphereLight(0xdceaff,0x32202b,2.05));
   const key=new T.DirectionalLight(0xffe2b2,2.4);key.position.set(-180,260,380);threeScene.add(key);
   const rim=new T.DirectionalLight(0x72baff,1.15);rim.position.set(220,120,-180);threeScene.add(rim);
-  threeReady=true;return true;
- }catch(err){console.warn('Render 3D no disponible; se conserva el modo clásico.',err);threeReady=false;return false;}
+  threeReady=true;
+  const status=$('status');if(status)status.textContent='Motor 3D inicializado · preparando luchadores…';
+  console.info('[3D] WebGL inicializado',T.REVISION,threeRenderer.getContext().getParameter(threeRenderer.getContext().VERSION));
+  return true;
+ }catch(err){
+  console.error('[3D] No se pudo inicializar WebGL:',err);
+  const status=$('status');if(status)status.textContent='3D no disponible: '+(err&&err.message?err.message:'error WebGL');
+  threeReady=false;return false;
+ }
 }
 function make3DModel(f){
  const T=window.THREE,root=new T.Group();threeScene.add(root);
@@ -785,9 +792,12 @@ function draw3DFighters(){
  try{
   if(!modelP1||modelP1.userData.name!==p1.name){if(modelP1)threeScene.remove(modelP1);modelP1=make3DModel(p1);modelP1.userData.name=p1.name;}
   if(!modelP2||modelP2.userData.name!==p2.name){if(modelP2)threeScene.remove(modelP2);modelP2=make3DModel(p2);modelP2.userData.name=p2.name;}
-  pose3D(modelP1,p1);pose3D(modelP2,p2);threeRenderer.render(threeScene,threeCamera);return true;
+  pose3D(modelP1,p1);pose3D(modelP2,p2);threeRenderer.render(threeScene,threeCamera);
+  const status=$('status');if(status)status.textContent='MODO 3D ACTIVO · modelos y texturas cargados';
+  return true;
  }catch(err){
-  console.warn('Fallo al crear o dibujar los modelos 3D; se activa el modo clásico.',err);
+  console.error('[3D] Fallo creando/dibujando modelos o texturas:',err);
+  const status=$('status');if(status)status.textContent='Error en modelo 3D: '+(err&&err.message?err.message:'error desconocido');
   threeReady=false;
   const mc=$('models3d');if(mc){const c=mc.getContext('webgl2')||mc.getContext('webgl');if(c)c.clear(c.COLOR_BUFFER_BIT|c.DEPTH_BUFFER_BIT);}
   return false;
@@ -958,7 +968,10 @@ canvas.addEventListener('dragstart',e=>e.preventDefault());
 init3D();
 window.__threeLoadPromise.then(ok=>{
  if(ok&&!threeReady){init3D();draw();}
- if(!ok)console.warn('No se pudo cargar Three.js desde los CDN disponibles; se mantiene el modo clásico.');
+ if(!ok){
+  console.error('[3D] Three.js no se pudo descargar desde ninguno de los CDN.');
+  const status=$('status');if(status)status.textContent='3D: no se pudo descargar Three.js (revisa conexión/CDN).';
+ }
 });
 resetRound();
 requestAnimationFrame(loop);
