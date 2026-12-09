@@ -240,7 +240,9 @@ function background(){
  mist.addColorStop(0,'#d8e3e900');mist.addColorStop(.65,'#d8e3e91c');mist.addColorStop(1,'#d8e3e900');
  ctx.fillStyle=mist;ctx.fillRect(0,390,960,55);
  ctx.fillStyle='#e5d1a3';ctx.globalAlpha=.65;ctx.fillRect(0,405,960,2);ctx.globalAlpha=1;
- // Reinforce the arena-specific material with clearly visible ground detail.\n drawArenaGround(index);\n // Location plaque and image attribution remain legible above the scene.
+ // Draw the arena-specific fighting surface over the lower stage plane.
+ drawArenaGround(index);
+ // Location plaque and image attribution remain legible above the scene.
  rr(285,16,390,38,10,'#07101ddd');
  ctx.strokeStyle='#e8c98a';ctx.lineWidth=1.4;ctx.strokeRect(285,16,390,38);
  label(photo.name,480,40,15,'#fff0c8');
