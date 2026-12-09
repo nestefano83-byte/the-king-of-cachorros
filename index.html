@@ -73,6 +73,7 @@ function sfx(name){
   case 'punch': noise(.11,.13,1250);tone(175,.12,'sawtooth',.09,-95);break;
   case 'kick': noise(.16,.16,720);tone(115,.16,'triangle',.13,-55);break;
   case 'hook': noise(.2,.2,1050);tone(145,.2,'sawtooth',.12,-90);break;
+  case 'elbow': noise(.17,.18,900);tone(155,.16,'triangle',.14,-75);break;
   case 'special': tone(360,.24,'sawtooth',.11,620);tone(540,.32,'triangle',.08,-240);noise(.2,.07,2200);break;
   case 'hit': noise(.13,.2,520);tone(82,.16,'sine',.18,-35);break;
   case 'block': noise(.08,.12,2100);tone(430,.09,'square',.055,-180);break;
@@ -283,7 +284,7 @@ function fighter(f){
  const phase=f.attack>0?clamp(1-f.attack/(f.attackTotal||f.attack),0,1):0;
  const strike=f.attack>0?sm(phase/.25)*(1-sm((phase-.48)/.52)):0;
  const chamber=f.attack>0?sm(phase/.14)*(1-sm((phase-.62)/.38)):0;
- const punch=st==='punch'&&f.attack>0,kick=st==='kick'&&f.attack>0,special=st==='special'&&f.attack>0;
+ const punch=st==='punch'&&f.attack>0,kick=st==='kick'&&f.attack>0,special=st==='special'&&f.attack>0,elbow=st==='elbow'&&f.attack>0;
  // gancho: carga (hkw), barrido ascendente (hks) y recuperación (hkr)
  const hook=st==='hook'&&f.attack>0;
  const hkw=hook?sm(phase/.2):0,hks=hook?sm((phase-.18)/.3):0,hkr=hook?sm((phase-.55)/.45):0,hkGo=hks*(1-hkr),hkHold=hkw*(1-hks);
@@ -300,6 +301,8 @@ function fighter(f){
  const shirtCols=[fxMix(f.shirt,'#050810',.5),f.shirt,fxMix(f.shirt,'#ffffff',.25),fxMix(f.shirt,'#050810',.35)];
  // ---------- postura base: guardia de artes marciales ----------
  let crouch=15+breath*1.3,hipDX=breath*1.2,lean=.13+breath*.008,tw=.4;
+ const crouching=!!f.crouching&&!air&&!hurt;
+ if(crouching){crouch+=27;lean=.22;tw=.3;fh=[25,-28];bh=[17,-25];}
  let ffx=31,bfx=-27,ffy=-FOOT,bfy=-FOOT;      // pies (x respecto al luchador, y absoluta)
  let fh=[36,-18],bh=[28,-15];                  // manos relativas a cada hombro
  let headTilt=.05,mouth=0,eyeShut=false;
@@ -307,6 +310,7 @@ function fighter(f){
  if(air){crouch=0;ffx=24;bfx=-14;lean=.06;}
  if(punch){tw=lerp(.4,.95,strike);lean+=.1*strike;hipDX+=8*strike;ffx+=6*strike;crouch+=2*strike;fh=[lerp(36,75,strike),lerp(-18,-6,strike)];bh=[lerp(28,22,strike),lerp(-15,-11,strike)];headTilt-=.04*strike;}
  if(kick){tw=lerp(.4,.2,strike);lean=lerp(lean,-.2,strike);hipDX-=7*strike;crouch+=6*chamber;fh=[lerp(36,30,strike),lerp(-18,-10,strike)];bh=[lerp(28,24,strike),lerp(-15,-22,strike)];}
+ if(elbow){crouch+=8*chamber;lean=lerp(lean,.34,strike);tw=lerp(.4,.96,strike);hipDX+=12*strike;fh=[lerp(24,54,strike),lerp(-27,-2,strike)];bh=[lerp(28,18,strike),lerp(-15,-30,strike)];headTilt-=.08*strike;}
  if(special){ffx=lerp(31,58,strike);bfx=lerp(-27,-42,strike);crouch+=20*strike;lean+=.17*strike;hipDX+=14*strike;tw=lerp(.4,.95,strike);fh=[lerp(36,70,strike),lerp(-18,0,strike)];bh=[lerp(28,62,strike),lerp(-15,4,strike)];}
  if(hook){
   // se agacha y carga el puño abajo, luego sube con todo el cuerpo y barre en arco ascendente
@@ -317,7 +321,7 @@ function fighter(f){
  }
  if(blocking){crouch+=9;lean=.2;tw=.28;fh=[22,-28];bh=[15,-24];hipDX-=3;}
  if(hurt){lean=-.27*react;hipDX=-8*react;crouch=lerp(crouch,8,react);tw=.12;fh=[14,20];bh=[8,24];headTilt=-.42*react;mouth=1;eyeShut=react>.45;}
- if((punch||kick||special)&&strike>.3)mouth=1;
+ if((punch||kick||special||elbow)&&strike>.3)mouth=1;
  if(hook&&hkGo>.3)mouth=1;
  if(defeat){ // derrotado: hombros caídos, cabeza gacha
   const dp=sm(koT/600);
@@ -607,15 +611,15 @@ function fighter(f){
  }
 }
 function burst(x,y,color){for(let i=0;i<14;i++)particles.push({x,y,vx:(Math.random()-.5)*8,vy:(Math.random()-.8)*8,life:25,color});}
-function beginAttack(f,type){if(f.cool>0||f.stun>0||f.block||f.attack>0)return;if(type==='special'){if(f.energy<35)return;f.energy-=35;}f.kind=type;f.state=type;f.attack=type==='special'?390:type==='kick'?280:type==='hook'?300:220;f.attackTotal=f.attack;f.cool=type==='special'?850:type==='kick'?520:type==='hook'?600:390;f.hitDone=false;f.vx*=.35;sfx(type==='punch'?'punch':type);}
+function beginAttack(f,type){if(f.cool>0||f.stun>0||f.block||f.attack>0)return;if(type==='special'){if(f.energy<35)return;f.energy-=35;}f.kind=type;f.state=type;f.attack=type==='special'?390:type==='kick'?280:type==='hook'?300:type==='elbow'?255:220;f.attackTotal=f.attack;f.cool=type==='special'?850:type==='kick'?520:type==='hook'?600:type==='elbow'?470:390;f.hitDone=false;f.vx*=.35;sfx(type==='punch'?'punch':type);}
 // ventana de impacto (ms restantes), alcance, daño y límite para marcar el golpe como fallado
-const ATK={punch:{win:135,range:90,dmg:15,miss:100},kick:{win:180,range:112,dmg:22,miss:100},special:{win:265,range:175,dmg:34,miss:220},hook:{win:190,range:105,dmg:24,miss:130}};
+const ATK={punch:{win:135,range:90,dmg:15,miss:100},kick:{win:180,range:112,dmg:22,miss:100},special:{win:265,range:175,dmg:34,miss:220},hook:{win:190,range:105,dmg:24,miss:130},elbow:{win:155,range:98,dmg:19,miss:115}};
 function attemptHit(f,opp){
  if(ending||f.attack<=0||f.hitDone)return;
  const a=ATK[f.kind];if(!a||f.attack>a.win)return;
  if(Math.abs(opp.x-f.x)<a.range&&Math.abs(opp.y-f.y)<90){
   let damage=a.dmg;if(opp.block)damage=Math.max(1,Math.ceil(damage*.2));
-  sfx(opp.block?'block':(f.kind==='special'?'special':'hit'));
+  sfx(opp.block?'block':(f.kind==='special'?'special':f.kind==='elbow'?'elbow':'hit'));
   if(!opp.block)sfx('hurt');
   opp.hp=Math.max(0,opp.hp-damage);
   if(f.kind==='hook'){ // el gancho lanza al rival por el aire
@@ -648,12 +652,13 @@ function update(dt){
  const f=p1,o=p2;f.face=o.x>=f.x?1:-1;
  f.cool=Math.max(0,f.cool-dt);f.stun=Math.max(0,f.stun-dt);f.anim+=dt/16;
  if(Math.abs(f.vx)>.8&&f.y>=floor-1&&performance.now()-lastFootstep>270){sfx('step');lastFootstep=performance.now();}
- f.block=!!keys.s&&f.y>=floor-1&&f.stun===0;
+ f.crouching=!!keys.s&&f.y>=floor-1&&f.stun===0;
+ f.block=!!keys.shift&&f.y>=floor-1&&f.stun===0;
  if(f.stun<=0){
   if(f.state==='hurt')f.state='idle';
   if(keys.a){f.vx=-3.4;f.state='walk';}else if(keys.d){f.vx=3.4;f.state='walk';}else{f.vx*=.72;if(f.state==='walk')f.state='idle';}
   if(keys.w&&f.y>=floor-1){f.vy=-13;f.state='jump';sfx('jump');}
-  if(!f.block){if(keys.e)beginAttack(f,'punch');else if(keys.f)beginAttack(f,'kick');else if(keys.r)beginAttack(f,'special');}
+  if(!f.block&&!f.crouching){if(keys.e)beginAttack(f,'punch');else if(keys.f)beginAttack(f,'kick');else if(keys.r)beginAttack(f,'special');else if(keys.c)beginAttack(f,'elbow');}
  }
  ai(dt);
  [p1,p2].forEach((z)=>{z.anim+=dt/16;z.cool=Math.max(0,z.cool-dt);z.stun=Math.max(0,z.stun-dt);if(z.stun<=0&&z.state==='hurt')z.state='idle';z.x=Math.max(48,Math.min(912,z.x+z.vx));z.y+=z.vy;z.vy+=gravity;if(z.y>floor){z.y=floor;z.vy=0;if(z.state==='jump')z.state='idle';}if(z.stun>0&&z.state==='hurt')z.vx*=.91;if(z.attack>0){z.attack-=dt;if(z.attack<=0){z.attack=0;z.state='idle';} }});
@@ -752,7 +757,7 @@ document.addEventListener('keydown',()=>{const ac=ensureAudio();if(ac&&ac.state=
 $('start').onclick=startGame;
 $('soundToggle').onclick=()=>setSoundEnabled(!soundEnabled);
 window.addEventListener('keydown',e=>{
- const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();
+ const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' ','shift'].includes(k))e.preventDefault();
  if(k==='escape'){if(!running||ending)return;paused=!paused;sfx('pause');$('status').textContent=paused?'Partida pausada':'¡Combate en curso!';return;}
  keys[k]=true;
 });
