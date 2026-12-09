@@ -9,13 +9,13 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#293b60,#080d18 72%);
 header{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #354362;background:#080e1dcc}.brand{font-weight:1000;letter-spacing:1.5px;font-size:clamp(17px,3vw,25px)}.brand span{color:var(--gold)}.tag{font-size:11px;color:#aab7d1;letter-spacing:2px}
 main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192b;border:1px solid #3a496b;border-radius:18px;overflow:hidden;box-shadow:0 22px 70px #0009}
 .hud{display:grid;grid-template-columns:1fr 90px 1fr;gap:12px;align-items:center;padding:15px;background:linear-gradient(90deg,#1a2947,#11182a,#40243b)}.playerhud{min-width:0}.playerhud.right{text-align:right}.fightername{font-weight:950;color:var(--gold);font-size:clamp(13px,2.5vw,19px);text-transform:uppercase;letter-spacing:1px}.bar{height:17px;background:#432d3a;border:2px solid #e6d3a4;border-radius:99px;overflow:hidden;margin-top:6px}.life{height:100%;width:100%;background:linear-gradient(90deg,#66e39c,#d6ff91);transition:width .12s}.right .life{margin-left:auto;background:linear-gradient(90deg,#ffdc7a,#ff827b)}.timer{text-align:center;font-size:34px;font-weight:1000}.round{text-align:center;color:#c5cce0;font-size:10px;letter-spacing:1px}
-.stage{position:relative;background:#121c31}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
-.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080d19d9;padding:18px;text-align:center}.overlay.hidden{display:none}.dialog{max-width:580px;background:linear-gradient(145deg,#263758,#121a2c);border:1px solid #69789c;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0009}.dialog h1{font-size:clamp(26px,6vw,44px);line-height:1;margin:0 0 10px;color:var(--gold);text-shadow:0 4px #5b2e37}.dialog p{color:#d3dbee}.btn{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(180deg,#ffe58a,#e5a73e);color:#271a12;font-weight:1000;font-size:16px;cursor:pointer;box-shadow:0 4px #89542a}.btn:active{transform:translateY(2px);box-shadow:0 2px #89542a}
+.stage{position:relative;background:#121c31;perspective:1000px}.stage canvas{filter:saturate(1.12) contrast(1.04)}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080d19d9;padding:18px;text-align:center}.overlay.hidden{display:none}.dialog{max-width:580px;background:linear-gradient(145deg,#263758,#121a2c);border:1px solid #69789c;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0009}.dialog{animation:dialogIn .65s cubic-bezier(.2,.8,.2,1)}@keyframes dialogIn{from{transform:perspective(900px) rotateX(13deg) scale(.82);opacity:0}to{transform:perspective(900px) rotateX(0) scale(1);opacity:1}}.dialog h1{font-size:clamp(26px,6vw,44px);line-height:1;margin:0 0 10px;color:var(--gold);text-shadow:0 4px #5b2e37}.dialog p{color:#d3dbee}.btn{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(180deg,#ffe58a,#e5a73e);color:#271a12;font-weight:1000;font-size:16px;cursor:pointer;box-shadow:0 4px #89542a}.btn:active{transform:translateY(2px);box-shadow:0 2px #89542a}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;background:#0d1424;border-top:1px solid #303b58}.controlcard{background:#151f34;border:1px solid #303f60;border-radius:12px;padding:12px}.controlcard b{color:var(--gold)}.keys{font-size:13px;line-height:1.9}.key{display:inline-block;padding:1px 7px;border:1px solid #667493;border-radius:5px;background:#26334e;font-weight:900;font-size:12px}.footer{padding:12px 16px;color:#95a3c0;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:600px){.hud{grid-template-columns:1fr 54px 1fr;padding:9px;gap:6px}.timer{font-size:26px}.controls{grid-template-columns:1fr}.dialog{padding:18px}}
 </style></head>
 <body>
-<header><div class="brand">THE KING OF <span>CACHORROS</span></div><div class="tag">ARCADE 2D · 1 JUGADOR VS IA</div></header>
+<header><div class="brand">THE KING OF <span>CACHORROS</span></div><div class="tag">FIGHTING ARENA · COMBATE 2.5D · 1 JUGADOR VS IA</div></header>
 <main><section class="cabinet">
 <div class="hud">
  <div class="playerhud"><div class="fightername">Jugador · Rocco</div><div class="bar"><div class="life" id="life1"></div></div></div>
@@ -23,32 +23,45 @@ main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192
  <div class="playerhud right"><div class="fightername">CPU · Axel</div><div class="bar"><div class="life" id="life2"></div></div></div>
 </div>
 <div class="stage"><canvas id="game" width="960" height="540" aria-label="Juego de lucha humano 2D"></canvas>
-<div class="overlay" id="overlay"><div class="dialog"><div style="font-size:34px">🥊 ⚡ 🥋</div><h1>THE KING OF<br>CACHORROS</h1><p>Combate humano 1 contra 1. Enfréntate a un rival controlado por la computadora.</p><p><b>Muévete con A y D · Salta con W</b><br>Golpea con E, F y R · ESC pausa el combate.</p><button class="btn" id="start">COMENZAR PELEA</button></div></div>
+<div class="overlay" id="overlay"><div class="dialog"><div style="font-size:34px">🥊 ⚡ 🥋</div><h1>THE KING OF<br>CACHORROS</h1><p>Combate 2.5D con luchadores humanos, arenas originales y un rival controlado por la computadora.</p><p><b>Muévete con A y D · Salta con W</b><br>Golpea con E, F y R · ESC pausa el combate.</p><button class="btn" id="start">COMENZAR PELEA</button></div></div>
 </div>
 <div class="controls">
  <div class="controlcard"><b>TU LUCHADOR · ROCCO</b><div class="keys"><span class="key">A</span> / <span class="key">D</span> moverse · <span class="key">W</span> saltar · <span class="key">S</span> bloquear<br><span class="key">E</span> puñetazo · <span class="key">F</span> patada · <span class="key">R</span> especial<br><span class="key">ESC</span> pausar / continuar</div></div>
  <div class="controlcard"><b>RIVAL · AXEL (IA)</b><div class="keys">La computadora controla sus movimientos, ataques, defensa y contraataques. Elige cuándo acercarte, saltar o cubrirte para vencerlo.</div></div>
-</div><div class="footer"><span>Personajes humanos · Animación dibujada cuadro a cuadro por código</span><span id="status">Listo para combatir</span></div>
+</div><div class="footer"><span>Lucha 2.5D · Arenas de torneo · Victoria cinematográfica</span><span id="status">Listo para combatir</span></div>
 </section></main>
 <script>
 (()=> {
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const keys={};let running=false,paused=false,last=0,time=99,round=1,score=[0,0],particles=[],shake=0,roundLock=false;
 const floor=442,gravity=.72;
-function makeFighter(name,x,face,skin,hair,shirt,pants,accent){return {name,x,y:floor,vx:0,vy:0,face,hp:100,skin,hair,shirt,pants,accent,state:'idle',anim:0,attack:0,kind:'',cool:0,stun:0,block:false,energy:0,hitDone:false,aiThink:0,step:0};}
+function makeFighter(name,x,face,skin,hair,shirt,pants,accent){return {name,x,y:floor,vx:0,vy:0,face,hp:300,maxHp:300,skin,hair,shirt,pants,accent,state:'idle',anim:0,attack:0,kind:'',cool:0,stun:0,block:false,energy:0,hitDone:false,aiThink:0,step:0};}
 let p1,p2;
 function resetRound(){time=99;roundLock=false;particles=[];p1=makeFighter('ROCCO',260,1,'#b87952','#20202b','#2865a8','#202b42','#f3c75c');p2=makeFighter('AXEL',700,-1,'#e0aa83','#38252a','#9b3e55','#27263d','#70d9d0');}
 function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
 function label(t,x,y,size,color='#fff'){ctx.font='900 '+size+'px system-ui';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(t,x,y);}
+let arenaIndex=0;
 function background(){
- let g=ctx.createLinearGradient(0,0,0,540);g.addColorStop(0,'#1b2947');g.addColorStop(.55,'#6c5366');g.addColorStop(.56,'#b17b69');g.addColorStop(1,'#382c3e');ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
+ const arenas=[
+  {name:'DOJO DEL DRAGÓN',sky:['#172c49','#bd765b','#30233b'],sun:'#ffd995',floor:'#453a43',glow:'#f2b75c'},
+  {name:'NEÓN DE TOKIO',sky:['#101a3d','#57365e','#201d3c'],sun:'#ff7bd5',floor:'#29263f',glow:'#5de7ff'},
+  {name:'TEMPLO DE LA MONTAÑA',sky:['#243d55','#d39a70','#514039'],sun:'#fff0bd',floor:'#55453d',glow:'#e7c17c'}
+ ];
+ const arena=arenas[arenaIndex%arenas.length];
+ let g=ctx.createLinearGradient(0,0,0,540);g.addColorStop(0,arena.sky[0]);g.addColorStop(.55,arena.sky[1]);g.addColorStop(.56,arena.sky[1]);g.addColorStop(1,arena.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
+ ctx.globalAlpha=.22;ctx.fillStyle=arena.sun;ctx.beginPath();ctx.arc(770,105,92,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ ctx.fillStyle='#10182a';ctx.beginPath();ctx.moveTo(0,310);for(let x=0;x<=960;x+=80)ctx.lineTo(x,235+Math.sin(x*.012+arenaIndex)*45);ctx.lineTo(960,390);ctx.lineTo(0,390);ctx.fill();
+ for(let i=0;i<18;i++){let x=i*58-12,h=75+(i*37%145);ctx.fillStyle=i%2?'#17243b':'#202b43';ctx.fillRect(x,300-h,48,h);ctx.fillStyle=arena.glow+'88';for(let y=310-h;y<295;y+=24)ctx.fillRect(x+10,y,5,9);}
+ if(arenaIndex%3===0){for(let x=80;x<930;x+=190){ctx.fillStyle='#6c303b';ctx.fillRect(x,170,9,210);ctx.fillStyle='#d9a65f';ctx.fillRect(x-28,168,65,9);}}
+ if(arenaIndex%3===1){for(let i=0;i<7;i++){ctx.save();ctx.translate(95+i*130,205+(i%2)*30);ctx.rotate(-.12);ctx.fillStyle=i%2?'#e34c91':'#36c7db';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=18;ctx.fillRect(-35,-12,70,24);ctx.restore();}}
+ if(arenaIndex%3===2){ctx.fillStyle='#5d302c';ctx.beginPath();ctx.moveTo(0,270);ctx.lineTo(160,115);ctx.lineTo(320,270);ctx.fill();ctx.fillStyle='#d4a66e';ctx.fillRect(130,220,62,160);}
  ctx.fillStyle='#ffe5aa';ctx.beginPath();ctx.arc(785,100,42,0,Math.PI*2);ctx.fill();
  for(let i=0;i<13;i++){let x=i*82-10,h=100+(i*31%105);rr(x,300-h,64,h,4,['#263653','#35415e','#413852'][i%3]);for(let a=0;a<3;a++)for(let b=0;b<2;b++){ctx.fillStyle='#f4d58a88';ctx.fillRect(x+12+b*23,310-h+a*25,8,11);}}
  ctx.strokeStyle='#28263a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,65);ctx.quadraticCurveTo(480,140,960,65);ctx.stroke();
  for(let i=0;i<9;i++){let x=40+i*110,y=75+Math.sin(i/8*Math.PI)*50;ctx.fillStyle=i%2?'#ffcf76':'#ff8d88';ctx.beginPath();ctx.ellipse(x,y,12,19,0,0,Math.PI*2);ctx.fill();}
- ctx.fillStyle='#352b40';ctx.fillRect(0,floor,960,98);ctx.fillStyle='#bd8b73';ctx.fillRect(0,floor,960,7);
+ ctx.fillStyle=arena.floor;ctx.fillRect(0,floor,960,98);ctx.fillStyle=arena.glow;ctx.fillRect(0,floor,960,7);
  for(let i=0;i<960;i+=60){ctx.strokeStyle='#75505a';ctx.beginPath();ctx.moveTo(i,450);ctx.lineTo(i-35,540);ctx.stroke();}
- label('TORNEO DE CAMPEONES',480,40,17,'#fff0c8');
+ label(arena.name,480,40,19,'#fff0c8');
 }
 function limb(x1,y1,x2,y2,width,color){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
 function fighter(f){
@@ -89,7 +102,7 @@ function attemptHit(f,opp){
  if(f.attack<=0||f.hitDone||f.attack> (f.kind==='special'?265:f.kind==='kick'?180:135))return;
  const range=f.kind==='special'?175:f.kind==='kick'?112:90;
  if(Math.abs(opp.x-f.x)<range&&Math.abs(opp.y-f.y)<90){
-  let damage=f.kind==='special'?22:f.kind==='kick'?14:9;if(opp.block)damage=Math.max(1,Math.ceil(damage*.2));
+  let damage=f.kind==='special'?34:f.kind==='kick'?22:15;if(opp.block)damage=Math.max(1,Math.ceil(damage*.2));
   opp.hp=Math.max(0,opp.hp-damage);opp.stun=opp.block?95:230;opp.vx=f.face*(opp.block?1.5:5.5);f.energy=Math.min(100,f.energy+14);burst((f.x+opp.x)/2,opp.y-105,f.kind==='special'?'#ffe16a':'#fff');f.hitDone=true;
   if(opp.hp<=0)endRound(f===p1?0:1);
  }else if(f.attack<=(f.kind==='special'?220:100))f.hitDone=true;
@@ -121,9 +134,9 @@ function update(dt){
  [p1,p2].forEach((z)=>{z.anim+=dt/16;z.cool=Math.max(0,z.cool-dt);z.stun=Math.max(0,z.stun-dt);z.x=Math.max(48,Math.min(912,z.x+z.vx));z.y+=z.vy;z.vy+=gravity;if(z.y>floor){z.y=floor;z.vy=0;if(z.state==='jump')z.state='idle';}if(z.attack>0){z.attack-=dt;if(z.attack<=0){z.attack=0;z.state='idle';} }});
  attemptHit(p1,p2);attemptHit(p2,p1);
  particles=particles.filter(q=>q.life>0);particles.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.2;q.life--;});
- $('life1').style.width=p1.hp+'%';$('life2').style.width=p2.hp+'%';$('timer').textContent=Math.ceil(time);
+ $('life1').style.width=(p1.hp/p1.maxHp*100)+'%';$('life2').style.width=(p2.hp/p2.maxHp*100)+'%';$('timer').textContent=Math.ceil(time);
 }
-function endRound(winner){if(roundLock)return;roundLock=true;running=false;if(winner>=0)score[winner]++;$('round').textContent='MARCADOR '+score[0]+' - '+score[1];const title=winner<0?'¡EMPATE!':(winner===0?'¡GANASTE LA RONDA!':'LA IA GANA LA RONDA');$('overlay').innerHTML='<div class="dialog"><h1>'+title+'</h1><p>Jugador '+score[0]+' · '+score[1]+' CPU</p><button class="btn" id="again">'+(Math.max(...score)>=2?'NUEVO COMBATE':'SIGUIENTE RONDA')+'</button></div>';$('overlay').classList.remove('hidden');$('again').onclick=()=>{if(Math.max(...score)>=2){score=[0,0];round=1;}else round++;resetRound();$('round').textContent='RONDA '+round;$('overlay').classList.add('hidden');running=true;paused=false;$('status').textContent='¡Combate en curso!';last=performance.now();};}
+function endRound(winner){if(roundLock)return;roundLock=true;running=false;if(winner>=0)score[winner]++;arenaIndex=(arenaIndex+1)%3;$('round').textContent='MARCADOR '+score[0]+' - '+score[1];const title=winner<0?'¡EMPATE!':(winner===0?'¡ROCCO ES EL CAMPEÓN!':'¡AXEL ES EL CAMPEÓN!');const winnerName=winner<0?'Los dos luchadores dieron una gran pelea':(winner===0?'ROCCO · VICTORIA':'AXEL · VICTORIA');$('overlay').innerHTML='<div class="dialog" style="border:2px solid #e9c66f;box-shadow:0 0 35px #f5c45b55,0 18px 55px #000b"><div style="font-size:48px;filter:drop-shadow(0 5px 12px #f6c65a88)">🏆 ✨ 🥊</div><div style="color:#ffe09a;font-weight:900;letter-spacing:4px;font-size:12px">SECUENCIA DE VICTORIA</div><h1 style="animation:dialogIn .8s ease both">'+title+'</h1><p style="font-size:18px;color:#ffe4ad">'+winnerName+'</p><p>Jugador '+score[0]+' · '+score[1]+' CPU</p><button class="btn" id="again">'+(Math.max(...score)>=2?'NUEVO COMBATE':'SIGUIENTE RONDA')+'</button></div>';$('overlay').classList.remove('hidden');$('again').onclick=()=>{if(Math.max(...score)>=2){score=[0,0];round=1;arenaIndex=0;}else round++;resetRound();$('round').textContent='RONDA '+round;$('overlay').classList.add('hidden');running=true;paused=false;$('status').textContent='¡Combate en curso!';last=performance.now();};}
 function draw(){
  background();fighter(p1);fighter(p2);
  particles.forEach(q=>{ctx.globalAlpha=q.life/25;ctx.fillStyle=q.color;ctx.beginPath();ctx.arc(q.x,q.y,4,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;
@@ -131,7 +144,7 @@ function draw(){
  if(paused){ctx.fillStyle='#070b16aa';ctx.fillRect(0,0,960,540);label('PAUSA',480,250,52,'#ffdc82');label('Pulsa ESC para continuar',480,290,20);}
 }
 function loop(t){const dt=Math.min(32,t-last||16);last=t;update(dt);draw();requestAnimationFrame(loop);}
-function startGame(){resetRound();score=[0,0];round=1;$('round').textContent='RONDA 1';$('overlay').classList.add('hidden');$('status').textContent='¡Combate en curso!';running=true;paused=false;last=performance.now();}
+function startGame(){arenaIndex=0;resetRound();score=[0,0];round=1;$('round').textContent='RONDA 1';$('overlay').classList.add('hidden');$('status').textContent='¡Combate en curso!';running=true;paused=false;last=performance.now();}
 $('start').onclick=startGame;
 window.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();
