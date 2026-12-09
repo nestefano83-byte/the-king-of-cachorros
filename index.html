@@ -15,7 +15,7 @@ main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192
 .select-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.fighter-choice{border:2px solid #536482;border-radius:14px;padding:13px;background:linear-gradient(145deg,#263956,#121a2c);color:#fff;cursor:pointer;text-align:left;transition:.18s}.fighter-choice.selected{border-color:#ffd36a;box-shadow:0 0 0 2px #ffd36a55,0 0 24px #ffd36a33;transform:translateY(-3px)}.fighter-choice strong{display:block;color:#ffda83;font-size:20px}.fighter-choice small{display:block;color:#d0d9ea;margin-top:5px;line-height:1.4}.fighter-icon{font-size:42px;display:block;margin-bottom:5px}.select-note{font-size:13px;color:#b9c7df;margin:10px 0 16px}@media(max-width:600px){.select-grid{gap:8px}.fighter-choice{padding:9px}.fighter-icon{font-size:32px}.hud{grid-template-columns:1fr 54px 1fr;padding:9px;gap:6px}.timer{font-size:26px}.controls{grid-template-columns:1fr}.dialog{padding:18px}}
 </style></head>
 <body>
-<header><div class="brand">THE KING OF <span>CACHORROS</span></div><div class="tag">FIGHTING ARENA · COMBATE 2.5D · 1 JUGADOR VS IA</div></header>
+<header><div class="brand">THE KING OF <span>CACHORROS</span></div><div class="tag">LUCHADORES 3D · COMBATE 2.5D · 1 JUGADOR VS IA</div></header>
 <main><section class="cabinet">
 <div class="hud">
  <div class="playerhud"><div class="fightername" id="playerName">Jugador · Rocco</div><div class="bar"><div class="life" id="life1"></div></div></div>
@@ -715,7 +715,7 @@ function pose3D(root,f){
   if(air){knee[1]+=12;foot[1]+=25;foot[0]+=(front?9:-7);}
   if(st==='kick'&&front&&f.attack>0){knee=[28+strike*18,45+strike*8,l.z];foot=[40+strike*62,38+strike*18,l.z+4];}
   if(st==='ko'){knee=[front?18:-12,27,l.z];foot=[front?30:-18,9,l.z+2];}
-  setBone(l.upper,front?u.pelvis.position.toArray().slice(0,2):hip,knee,l.z);
+  setBone(l.upper,hip,knee,l.z);
   setBone(l.lower,knee,foot,l.z);
   l.knee.position.set(knee[0],knee[1],l.z);l.foot.position.set(foot[0]+7,foot[1],l.z+2);
   l.band.position.set((hip[0]+knee[0])*.5,(hip[1]+knee[1])*.5,l.z+1);
