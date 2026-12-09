@@ -10,24 +10,24 @@ header{padding:15px 20px;display:flex;justify-content:space-between;align-items:
 main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192b;border:1px solid #3a496b;border-radius:18px;overflow:hidden;box-shadow:0 22px 70px #0009}
 .hud{display:grid;grid-template-columns:1fr 90px 1fr;gap:12px;align-items:center;padding:15px;background:linear-gradient(90deg,#1a2947,#11182a,#40243b)}.playerhud{min-width:0}.playerhud.right{text-align:right}.fightername{font-weight:950;color:var(--gold);font-size:clamp(13px,2.5vw,19px);text-transform:uppercase;letter-spacing:1px}.bar{height:17px;background:#432d3a;border:2px solid #e6d3a4;border-radius:99px;overflow:hidden;margin-top:6px}.life{height:100%;width:100%;background:linear-gradient(90deg,#66e39c,#d6ff91);transition:width .12s}.right .life{margin-left:auto;background:linear-gradient(90deg,#ffdc7a,#ff827b)}.timer{text-align:center;font-size:34px;font-weight:1000}.round{text-align:center;color:#c5cce0;font-size:10px;letter-spacing:1px}
 .stage{position:relative;background:#121c31;perspective:1000px}.stage canvas{filter:saturate(1.12) contrast(1.04)}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:crosshair}
-.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080d19d9;padding:18px;text-align:center}.overlay.hidden{display:none}.dialog{max-width:580px;background:linear-gradient(145deg,#263758,#121a2c);border:1px solid #69789c;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0009}.dialog{animation:dialogIn .65s cubic-bezier(.2,.8,.2,1)}@keyframes dialogIn{from{transform:perspective(900px) rotateX(13deg) scale(.82);opacity:0}to{transform:perspective(900px) rotateX(0) scale(1);opacity:1}}.dialog h1{font-size:clamp(26px,6vw,44px);line-height:1;margin:0 0 10px;color:var(--gold);text-shadow:0 4px #5b2e37}.dialog p{color:#d3dbee}.btn{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(180deg,#ffe58a,#e5a73e);color:#271a12;font-weight:1000;font-size:16px;cursor:pointer;box-shadow:0 4px #89542a}.btn:active{transform:translateY(2px);box-shadow:0 2px #89542a}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080d19d9;padding:18px;text-align:center}.overlay.hidden{display:none}.dialog{max-width:720px;background:linear-gradient(145deg,#263758,#121a2c);border:1px solid #69789c;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0009}.dialog{animation:dialogIn .65s cubic-bezier(.2,.8,.2,1)}@keyframes dialogIn{from{transform:perspective(900px) rotateX(13deg) scale(.82);opacity:0}to{transform:perspective(900px) rotateX(0) scale(1);opacity:1}}.dialog h1{font-size:clamp(26px,6vw,44px);line-height:1;margin:0 0 10px;color:var(--gold);text-shadow:0 4px #5b2e37}.dialog p{color:#d3dbee}.btn{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(180deg,#ffe58a,#e5a73e);color:#271a12;font-weight:1000;font-size:16px;cursor:pointer;box-shadow:0 4px #89542a}.btn:active{transform:translateY(2px);box-shadow:0 2px #89542a}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;background:#0d1424;border-top:1px solid #303b58}.controlcard{background:#151f34;border:1px solid #303f60;border-radius:12px;padding:12px}.controlcard b{color:var(--gold)}.keys{font-size:13px;line-height:1.9}.key{display:inline-block;padding:1px 7px;border:1px solid #667493;border-radius:5px;background:#26334e;font-weight:900;font-size:12px}.footer{padding:12px 16px;color:#95a3c0;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.sound-toggle{border:1px solid #71809e;border-radius:8px;padding:6px 10px;background:#1b2942;color:#fff;font-weight:800;font-size:11px;cursor:pointer}.sound-toggle:hover{background:#293b5d}
-@media(max-width:600px){.hud{grid-template-columns:1fr 54px 1fr;padding:9px;gap:6px}.timer{font-size:26px}.controls{grid-template-columns:1fr}.dialog{padding:18px}}
+.select-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.fighter-choice{border:2px solid #536482;border-radius:14px;padding:13px;background:linear-gradient(145deg,#263956,#121a2c);color:#fff;cursor:pointer;text-align:left;transition:.18s}.fighter-choice.selected{border-color:#ffd36a;box-shadow:0 0 0 2px #ffd36a55,0 0 24px #ffd36a33;transform:translateY(-3px)}.fighter-choice strong{display:block;color:#ffda83;font-size:20px}.fighter-choice small{display:block;color:#d0d9ea;margin-top:5px;line-height:1.4}.fighter-icon{font-size:42px;display:block;margin-bottom:5px}.select-note{font-size:13px;color:#b9c7df;margin:10px 0 16px}@media(max-width:600px){.select-grid{gap:8px}.fighter-choice{padding:9px}.fighter-icon{font-size:32px}.hud{grid-template-columns:1fr 54px 1fr;padding:9px;gap:6px}.timer{font-size:26px}.controls{grid-template-columns:1fr}.dialog{padding:18px}}
 </style></head>
 <body>
 <header><div class="brand">THE KING OF <span>CACHORROS</span></div><div class="tag">FIGHTING ARENA · COMBATE 2.5D · 1 JUGADOR VS IA</div></header>
 <main><section class="cabinet">
 <div class="hud">
- <div class="playerhud"><div class="fightername">Jugador · Rocco</div><div class="bar"><div class="life" id="life1"></div></div></div>
+ <div class="playerhud"><div class="fightername" id="playerName">Jugador · Rocco</div><div class="bar"><div class="life" id="life1"></div></div></div>
  <div><div class="timer" id="timer">99</div><div class="round" id="round">RONDA 1</div></div>
- <div class="playerhud right"><div class="fightername">CPU · Axel</div><div class="bar"><div class="life" id="life2"></div></div></div>
+ <div class="playerhud right"><div class="fightername" id="cpuName">CPU · Axel</div><div class="bar"><div class="life" id="life2"></div></div></div>
 </div>
 <div class="stage"><canvas id="game" width="960" height="540" aria-label="Juego de lucha 2D"></canvas>
-<div class="overlay" id="overlay"><div class="dialog"><div style="font-size:34px">🥊 ⚡ 🥋</div><h1>THE KING OF<br>CACHORROS</h1><p>Combate 2.5D con luchadores humanos, arenas originales y un rival controlado por la computadora.</p><p><b>Muévete con A y D · Salta con W</b><br>Golpea con E, F, R y C · <b>Clic izquierdo: gancho</b> · S agacharse · Shift cubrirse · ESC pausa.</p><button class="btn" id="start">COMENZAR PELEA</button></div></div>
+<div class="overlay" id="overlay"><div class="dialog"><div style="font-size:34px">🥊 ⚡ 🥋</div><h1>ELIGE TU LUCHADOR</h1><p>Selecciona el personaje que controlarás. Tu rival será elegido automáticamente al azar por la IA.</p><div class="select-grid"><button type="button" class="fighter-choice selected" id="pick0" aria-pressed="true"><span class="fighter-icon">🥋</span><strong>ROCCO</strong><small>Estilo clásico · Artes marciales · Golpes rápidos</small></button><button type="button" class="fighter-choice" id="pick1" aria-pressed="false"><span class="fighter-icon">🥊</span><strong>AXEL</strong><small>Estilo agresivo · Potencia · Contraataques</small></button></div><p class="select-note">La CPU elegirá a Rocco o Axel al azar. ¡Incluso puede tocarte un combate espejo!</p><button class="btn" id="start">COMENZAR PELEA</button></div></div>
 </div>
 <div class="controls">
- <div class="controlcard"><b>TU LUCHADOR · ROCCO</b><div class="keys"><span class="key">A</span> / <span class="key">D</span> moverse · <span class="key">W</span> saltar · <span class="key">S</span> agacharse · <span class="key">Shift</span> cubrirse<br><span class="key">E</span> puñetazo · <span class="key">F</span> patada · <span class="key">R</span> especial · <span class="key">C</span> codazo<br><span class="key">Clic izq.</span> gancho (lanza al rival por el aire)<br><span class="key">ESC</span> pausar / continuar</div></div>
- <div class="controlcard"><b>RIVAL · AXEL (IA)</b><div class="keys">La computadora controla sus movimientos, ataques, defensa y contraataques. Elige cuándo acercarte, saltar o cubrirte para vencerlo.</div></div>
+ <div class="controlcard"><b id="playerControlsName">TU LUCHADOR · ROCCO</b><div class="keys"><span class="key">A</span> / <span class="key">D</span> moverse · <span class="key">W</span> saltar · <span class="key">S</span> agacharse · <span class="key">Shift</span> cubrirse<br><span class="key">E</span> puñetazo · <span class="key">F</span> patada · <span class="key">R</span> especial · <span class="key">C</span> codazo<br><span class="key">Clic izq.</span> gancho (lanza al rival por el aire)<br><span class="key">ESC</span> pausar / continuar</div></div>
+ <div class="controlcard"><b id="cpuControlsName">RIVAL · AXEL (IA)</b><div class="keys">La computadora controla sus movimientos, ataques, defensa y contraataques. Elige cuándo acercarte, saltar o cubrirte para vencerlo.</div></div>
 </div><div class="footer"><span>Lucha 2.5D · Arenas de torneo · Victoria cinematográfica</span><span id="status">Listo para combatir</span><button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true">🔊 SONIDO: ACTIVADO</button></div>
 </section></main>
 <script>
@@ -35,6 +35,8 @@ main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const keys={};let running=false,paused=false,last=0,time=99,round=1,score=[0,0],particles=[],shake=0,roundLock=false,ending=null,confetti=[];
 const floor=442,gravity=.72;
+const roster=[{name:'ROCCO',style:0,skin:'#b87952',hair:'#20202b',shirt:'#2865a8',pants:'#202b42',accent:'#f3c75c'},{name:'AXEL',style:1,skin:'#e0aa83',hair:'#38252a',shirt:'#9b3e55',pants:'#27263d',accent:'#70d9d0'}];
+let selectedPlayer=0,selectedCPU=1;
 // Audio procedural con Web Audio: no necesita descargar archivos externos.
 let audioCtx=null,masterGain=null,soundEnabled=true,lastFootstep=0;
 function ensureAudio(){
@@ -91,7 +93,7 @@ function setSoundEnabled(enabled){
 }
 function makeFighter(name,x,face,skin,hair,shirt,pants,accent){return {name,x,y:floor,vx:0,vy:0,face,hp:300,maxHp:300,skin,hair,shirt,pants,accent,state:'idle',anim:0,attack:0,kind:'',cool:0,stun:0,block:false,energy:0,hitDone:false,aiThink:0,step:0,koT:0,victT:0,bowT:0,hopT:0};}
 let p1,p2;
-function resetRound(){time=99;roundLock=false;ending=null;confetti=[];particles=[];p1=makeFighter('ROCCO',260,1,'#b87952','#20202b','#2865a8','#202b42','#f3c75c');p2=makeFighter('AXEL',700,-1,'#e0aa83','#38252a','#9b3e55','#27263d','#70d9d0');p1.style=0;p2.style=1;}
+function resetRound(){time=99;roundLock=false;ending=null;confetti=[];particles=[];const a=roster[selectedPlayer],b=roster[selectedCPU];p1=makeFighter(a.name,260,1,a.skin,a.hair,a.shirt,a.pants,a.accent);p2=makeFighter(b.name,700,-1,b.skin,b.hair,b.shirt,b.pants,b.accent);p1.style=a.style;p2.style=b.style;$('playerName').textContent='Jugador · '+a.name;$('cpuName').textContent='CPU · '+b.name;$('playerControlsName').textContent='TU LUCHADOR · '+a.name;$('cpuControlsName').textContent='RIVAL · '+b.name+' (IA)';}
 function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
 function label(t,x,y,size,color='#fff'){ctx.font='900 '+size+'px system-ui';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(t,x,y);}
 let arenaIndex=0;
@@ -678,7 +680,7 @@ function endRound(winner){
   if(winner<0||i===winner)z.state='idle';else z.state=z.hp<=0?'ko':'defeat';
  });
  ending={winner,t:0,frame:0,shown:false};sfx('ko');
- $('status').textContent=winner<0?'Empate':(winner===0?'¡Victoria de Rocco!':'Victoria de Axel');
+ $('status').textContent=winner<0?'Empate':('¡Victoria de '+[p1,p2][winner].name+'!');
 }
 function updateEnding(dt){
  const e=ending;e.t+=dt;e.frame++;
@@ -711,12 +713,12 @@ function updateEnding(dt){
  if(e.t>=3200&&!e.shown){e.shown=true;showEndDialog(e.winner);}
 }
 function showEndDialog(winner){
- const title=winner<0?'¡EMPATE!':(winner===0?'¡ROCCO ES EL CAMPEÓN!':'¡AXEL ES EL CAMPEÓN!');
- const winnerName=winner<0?'Los dos luchadores dieron una gran pelea':(winner===0?'ROCCO · VICTORIA':'AXEL · VICTORIA');
+ const title=winner<0?'¡EMPATE!':'¡'+[p1,p2][winner].name+' ES EL CAMPEÓN!';
+ const winnerName=winner<0?'Los dos luchadores dieron una gran pelea':[p1,p2][winner].name+' · VICTORIA';
  $('overlay').innerHTML='<div class="dialog" style="border:2px solid #e9c66f;box-shadow:0 0 35px #f5c45b55,0 18px 55px #000b"><div style="font-size:48px;filter:drop-shadow(0 5px 12px #f6c65a88)">🏆 ✨ 🥊</div><div style="color:#ffe09a;font-weight:900;letter-spacing:4px;font-size:12px">SECUENCIA DE VICTORIA</div><h1 style="animation:dialogIn .8s ease both">'+title+'</h1><p style="font-size:18px;color:#ffe4ad">'+winnerName+'</p><p>Jugador '+score[0]+' · '+score[1]+' CPU</p><button class="btn" id="again">'+(Math.max(...score)>=2?'NUEVO COMBATE':'SIGUIENTE RONDA')+'</button></div>';
  $('overlay').classList.remove('hidden');
  $('again').onclick=()=>{
-  if(Math.max(...score)>=2){score=[0,0];round=1;arenaIndex=0;}else{round++;arenaIndex=(arenaIndex+1)%3;}
+  if(Math.max(...score)>=2){score=[0,0];round=1;arenaIndex=0;selectedCPU=Math.floor(Math.random()*roster.length);}else{round++;arenaIndex=(arenaIndex+1)%3;}
   resetRound();$('round').textContent='RONDA '+round;$('overlay').classList.add('hidden');running=true;paused=false;$('status').textContent='¡Combate en curso!';last=performance.now();
  };
 }
@@ -751,11 +753,12 @@ function draw(){
  if(paused){ctx.fillStyle='#070b16aa';ctx.fillRect(0,0,960,540);label('PAUSA',480,250,52,'#ffdc82');label('Pulsa ESC para continuar',480,290,20);}
 }
 function loop(t){const dt=Math.min(32,t-last||16);last=t;update(dt);draw();requestAnimationFrame(loop);}
-function startGame(){ensureAudio();sfx('ready');arenaIndex=0;resetRound();score=[0,0];round=1;$('round').textContent='RONDA 1';$('overlay').classList.add('hidden');$('status').textContent='¡Combate en curso!';running=true;paused=false;last=performance.now();}
+function choosePlayer(index){selectedPlayer=index;document.querySelectorAll('.fighter-choice').forEach((b,i)=>{b.classList.toggle('selected',i===index);b.setAttribute('aria-pressed',String(i===index));});}
+function startGame(){ensureAudio();sfx('ready');arenaIndex=0;score=[0,0];round=1;selectedCPU=Math.floor(Math.random()*roster.length);resetRound();$('round').textContent='RONDA 1';$('overlay').classList.add('hidden');$('status').textContent='¡Combate en curso!';running=true;paused=false;last=performance.now();}
 // Desbloquea Web Audio en la primera interacción del usuario (Chrome/Edge/Safari).
 document.addEventListener('pointerdown',()=>{const ac=ensureAudio();if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});},{once:true});
 document.addEventListener('keydown',()=>{const ac=ensureAudio();if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});},{once:true});
-$('start').onclick=startGame;
+$('pick0').onclick=()=>choosePlayer(0);$('pick1').onclick=()=>choosePlayer(1);$('start').onclick=startGame;
 $('soundToggle').onclick=()=>setSoundEnabled(!soundEnabled);
 window.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' ','shift'].includes(k))e.preventDefault();
