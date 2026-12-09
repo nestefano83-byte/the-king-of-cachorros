@@ -9,7 +9,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#293b60,#080d18 72%);
 header{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #354362;background:#080e1dcc}.brand{font-weight:1000;letter-spacing:1.5px;font-size:clamp(17px,3vw,25px)}.brand span{color:var(--gold)}.tag{font-size:11px;color:#aab7d1;letter-spacing:2px}
 main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192b;border:1px solid #3a496b;border-radius:18px;overflow:hidden;box-shadow:0 22px 70px #0009}
 .hud{display:grid;grid-template-columns:1fr 90px 1fr;gap:12px;align-items:center;padding:15px;background:linear-gradient(90deg,#1a2947,#11182a,#40243b)}.playerhud{min-width:0}.playerhud.right{text-align:right}.fightername{font-weight:950;color:var(--gold);font-size:clamp(13px,2.5vw,19px);text-transform:uppercase;letter-spacing:1px}.bar{height:17px;background:#432d3a;border:2px solid #e6d3a4;border-radius:99px;overflow:hidden;margin-top:6px}.life{height:100%;width:100%;background:linear-gradient(90deg,#66e39c,#d6ff91);transition:width .12s}.right .life{margin-left:auto;background:linear-gradient(90deg,#ffdc7a,#ff827b)}.timer{text-align:center;font-size:34px;font-weight:1000}.round{text-align:center;color:#c5cce0;font-size:10px;letter-spacing:1px}
-.stage{position:relative;background:#121c31;perspective:1000px}.stage canvas{filter:saturate(1.12) contrast(1.04)}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.stage{position:relative;background:#121c31;perspective:1000px}.stage canvas{filter:saturate(1.12) contrast(1.04)}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:crosshair}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080d19d9;padding:18px;text-align:center}.overlay.hidden{display:none}.dialog{max-width:580px;background:linear-gradient(145deg,#263758,#121a2c);border:1px solid #69789c;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0009}.dialog{animation:dialogIn .65s cubic-bezier(.2,.8,.2,1)}@keyframes dialogIn{from{transform:perspective(900px) rotateX(13deg) scale(.82);opacity:0}to{transform:perspective(900px) rotateX(0) scale(1);opacity:1}}.dialog h1{font-size:clamp(26px,6vw,44px);line-height:1;margin:0 0 10px;color:var(--gold);text-shadow:0 4px #5b2e37}.dialog p{color:#d3dbee}.btn{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(180deg,#ffe58a,#e5a73e);color:#271a12;font-weight:1000;font-size:16px;cursor:pointer;box-shadow:0 4px #89542a}.btn:active{transform:translateY(2px);box-shadow:0 2px #89542a}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;background:#0d1424;border-top:1px solid #303b58}.controlcard{background:#151f34;border:1px solid #303f60;border-radius:12px;padding:12px}.controlcard b{color:var(--gold)}.keys{font-size:13px;line-height:1.9}.key{display:inline-block;padding:1px 7px;border:1px solid #667493;border-radius:5px;background:#26334e;font-weight:900;font-size:12px}.footer{padding:12px 16px;color:#95a3c0;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:600px){.hud{grid-template-columns:1fr 54px 1fr;padding:9px;gap:6px}.timer{font-size:26px}.controls{grid-template-columns:1fr}.dialog{padding:18px}}
@@ -23,21 +23,21 @@ main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192
  <div class="playerhud right"><div class="fightername">CPU · Axel</div><div class="bar"><div class="life" id="life2"></div></div></div>
 </div>
 <div class="stage"><canvas id="game" width="960" height="540" aria-label="Juego de lucha 2D"></canvas>
-<div class="overlay" id="overlay"><div class="dialog"><div style="font-size:34px">🥊 ⚡ 🥋</div><h1>THE KING OF<br>CACHORROS</h1><p>Combate 2.5D con luchadores humanos, arenas originales y un rival controlado por la computadora.</p><p><b>Muévete con A y D · Salta con W</b><br>Golpea con E, F y R · ESC pausa el combate.</p><button class="btn" id="start">COMENZAR PELEA</button></div></div>
+<div class="overlay" id="overlay"><div class="dialog"><div style="font-size:34px">🥊 ⚡ 🥋</div><h1>THE KING OF<br>CACHORROS</h1><p>Combate 2.5D con luchadores humanos, arenas originales y un rival controlado por la computadora.</p><p><b>Muévete con A y D · Salta con W</b><br>Golpea con E, F y R · <b>Clic izquierdo: gancho</b> · ESC pausa el combate.</p><button class="btn" id="start">COMENZAR PELEA</button></div></div>
 </div>
 <div class="controls">
- <div class="controlcard"><b>TU LUCHADOR · ROCCO</b><div class="keys"><span class="key">A</span> / <span class="key">D</span> moverse · <span class="key">W</span> saltar · <span class="key">S</span> bloquear<br><span class="key">E</span> puñetazo · <span class="key">F</span> patada · <span class="key">R</span> especial<br><span class="key">ESC</span> pausar / continuar</div></div>
+ <div class="controlcard"><b>TU LUCHADOR · ROCCO</b><div class="keys"><span class="key">A</span> / <span class="key">D</span> moverse · <span class="key">W</span> saltar · <span class="key">S</span> bloquear<br><span class="key">E</span> puñetazo · <span class="key">F</span> patada · <span class="key">R</span> especial<br><span class="key">Clic izq.</span> gancho (lanza al rival por el aire)<br><span class="key">ESC</span> pausar / continuar</div></div>
  <div class="controlcard"><b>RIVAL · AXEL (IA)</b><div class="keys">La computadora controla sus movimientos, ataques, defensa y contraataques. Elige cuándo acercarte, saltar o cubrirte para vencerlo.</div></div>
 </div><div class="footer"><span>Lucha 2.5D · Arenas de torneo · Victoria cinematográfica</span><span id="status">Listo para combatir</span></div>
 </section></main>
 <script>
 (()=> {
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-const keys={};let running=false,paused=false,last=0,time=99,round=1,score=[0,0],particles=[],shake=0,roundLock=false;
+const keys={};let running=false,paused=false,last=0,time=99,round=1,score=[0,0],particles=[],shake=0,roundLock=false,ending=null,confetti=[];
 const floor=442,gravity=.72;
-function makeFighter(name,x,face,skin,hair,shirt,pants,accent){return {name,x,y:floor,vx:0,vy:0,face,hp:300,maxHp:300,skin,hair,shirt,pants,accent,state:'idle',anim:0,attack:0,kind:'',cool:0,stun:0,block:false,energy:0,hitDone:false,aiThink:0,step:0};}
+function makeFighter(name,x,face,skin,hair,shirt,pants,accent){return {name,x,y:floor,vx:0,vy:0,face,hp:300,maxHp:300,skin,hair,shirt,pants,accent,state:'idle',anim:0,attack:0,kind:'',cool:0,stun:0,block:false,energy:0,hitDone:false,aiThink:0,step:0,koT:0,victT:0,bowT:0,hopT:0};}
 let p1,p2;
-function resetRound(){time=99;roundLock=false;particles=[];p1=makeFighter('ROCCO',260,1,'#b87952','#20202b','#2865a8','#202b42','#f3c75c');p2=makeFighter('AXEL',700,-1,'#e0aa83','#38252a','#9b3e55','#27263d','#70d9d0');p1.style=0;p2.style=1;}
+function resetRound(){time=99;roundLock=false;ending=null;confetti=[];particles=[];p1=makeFighter('ROCCO',260,1,'#b87952','#20202b','#2865a8','#202b42','#f3c75c');p2=makeFighter('AXEL',700,-1,'#e0aa83','#38252a','#9b3e55','#27263d','#70d9d0');p1.style=0;p2.style=1;}
 function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
 function label(t,x,y,size,color='#fff'){ctx.font='900 '+size+'px system-ui';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(t,x,y);}
 let arenaIndex=0;
@@ -231,7 +231,13 @@ function fighter(f){
  const strike=f.attack>0?sm(phase/.25)*(1-sm((phase-.48)/.52)):0;
  const chamber=f.attack>0?sm(phase/.14)*(1-sm((phase-.62)/.38)):0;
  const punch=st==='punch'&&f.attack>0,kick=st==='kick'&&f.attack>0,special=st==='special'&&f.attack>0;
- const hurt=st==='hurt',react=hurt?clamp(f.stun/230,0,1):0,blocking=!!f.block&&!hurt;
+ // gancho: carga (hkw), barrido ascendente (hks) y recuperación (hkr)
+ const hook=st==='hook'&&f.attack>0;
+ const hkw=hook?sm(phase/.2):0,hks=hook?sm((phase-.18)/.3):0,hkr=hook?sm((phase-.55)/.45):0,hkGo=hks*(1-hkr),hkHold=hkw*(1-hks);
+ // fin de ronda: KO, derrota, victoria y reverencia
+ const ko=st==='ko',defeat=st==='defeat',victory=st==='victory',vt=f.victT||0,koT=f.koT||0;
+ const bowT=st==='bow'?sm((f.bowT||0)/500):(victory&&style===0?sm((vt-1700)/500):0);
+ const hurt=st==='hurt'||ko,react=ko?1:(hurt?clamp(f.stun/230,0,1):0),blocking=!!f.block&&!hurt;
  const breath=Math.sin(f.anim*.07);
  const walking=st==='walk'&&!air,dir=(f.vx*f.face)<0?-1:1,ph=f.anim*.19*dir,ws=walking?Math.sin(ph):0,wc=walking?Math.cos(ph):0;
  // ---------- paleta ----------
@@ -249,9 +255,39 @@ function fighter(f){
  if(punch){tw=lerp(.4,.95,strike);lean+=.1*strike;hipDX+=8*strike;ffx+=6*strike;crouch+=2*strike;fh=[lerp(36,75,strike),lerp(-18,-6,strike)];bh=[lerp(28,22,strike),lerp(-15,-11,strike)];headTilt-=.04*strike;}
  if(kick){tw=lerp(.4,.2,strike);lean=lerp(lean,-.2,strike);hipDX-=7*strike;crouch+=6*chamber;fh=[lerp(36,30,strike),lerp(-18,-10,strike)];bh=[lerp(28,24,strike),lerp(-15,-22,strike)];}
  if(special){ffx=lerp(31,58,strike);bfx=lerp(-27,-42,strike);crouch+=20*strike;lean+=.17*strike;hipDX+=14*strike;tw=lerp(.4,.95,strike);fh=[lerp(36,70,strike),lerp(-18,0,strike)];bh=[lerp(28,62,strike),lerp(-15,4,strike)];}
+ if(hook){
+  // se agacha y carga el puño abajo, luego sube con todo el cuerpo y barre en arco ascendente
+  crouch+=18*hkHold-5*hkGo;tw=lerp(.4,.92,Math.max(hkHold*.4,hkGo));lean+=-.12*hkHold+.22*hkGo;hipDX+=-4*hkHold+12*hkGo;
+  if(!air){ffx+=12*hkGo;bfx-=6*hkGo;}
+  let hx=36,hy=-18;hx=lerp(hx,12,hkw);hy=lerp(hy,36,hkw);hx=lerp(hx,72,hks);hy=lerp(hy,-30,hks);hx=lerp(hx,36,hkr);hy=lerp(hy,-18,hkr);
+  fh=[hx,hy];bh=[26,-18];headTilt+=-.12*hkGo;
+ }
  if(blocking){crouch+=9;lean=.2;tw=.28;fh=[22,-28];bh=[15,-24];hipDX-=3;}
  if(hurt){lean=-.27*react;hipDX=-8*react;crouch=lerp(crouch,8,react);tw=.12;fh=[14,20];bh=[8,24];headTilt=-.42*react;mouth=1;eyeShut=react>.45;}
  if((punch||kick||special)&&strike>.3)mouth=1;
+ if(hook&&hkGo>.3)mouth=1;
+ if(defeat){ // derrotado: hombros caídos, cabeza gacha
+  const dp=sm(koT/600);
+  lean=lerp(lean,.4,dp);crouch=lerp(crouch,34,dp);tw=lerp(tw,.2,dp);
+  fh=[lerp(fh[0],6,dp),lerp(fh[1],32,dp)];bh=[lerp(bh[0],2,dp),lerp(bh[1],34,dp)];
+  headTilt=lerp(headTilt,.38,dp);eyeShut=dp>.5;
+ }
+ if(victory){
+  if(style===0){ // Rocco: puños al cielo con saltos de alegría, y después reverencia
+   const pump=Math.abs(Math.sin(vt*.009));
+   fh=[22+8*pump,-68-8*pump];bh=[8+4*pump,-62-6*pump];tw=.75;lean=-.07;headTilt=-.32;mouth=1;
+   if(!air)crouch=5+pump*5;
+  }else{ // Axel: doble bíceps y luego puño al cielo
+   const fl=.5+.5*Math.sin(vt*.013),r=sm((vt-1900)/400);
+   fh=[lerp(8+3*fl,14,r),lerp(-46-4*fl,-82,r)];bh=[lerp(4+2*fl,22,r),lerp(-42-4*fl,-10,r)];
+   tw=lerp(.95,.55,r);lean=-.06;headTilt=-.36;mouth=1;crouch=lerp(8+4*fl,6,r);
+  }
+ }
+ if(bowT>0){ // reverencia de artes marciales
+  lean=lerp(lean,.6,bowT);tw=lerp(tw,.22,bowT);crouch=lerp(crouch,6,bowT);
+  fh=[lerp(fh[0],5,bowT),lerp(fh[1],38,bowT)];bh=[lerp(bh[0],2,bowT),lerp(bh[1],40,bowT)];
+  headTilt=lerp(headTilt,.3,bowT);mouth=0;
+ }
  const hipX=hipDX,hipY=-(L1+L2+FOOT-crouch);
  if(air){ffy=hipY+66;bfy=hipY+84;}
  if(kick){const gx=ffx,gy=ffy,cx=26,cy=hipY+46,kx=100,ky=hipY-18;ffx=lerp(lerp(gx,cx,chamber),kx,strike);ffy=lerp(lerp(gy,cy,chamber),ky,strike);}
@@ -271,11 +307,13 @@ function fighter(f){
 
  // ---------- sombra suave en el suelo (no sigue el salto) ----------
  const hAir=clamp((floor-f.y)/170,0,1);
- ctx.save();ctx.translate(f.x,floor+3);ctx.scale(1,.2);
+ ctx.save();ctx.translate(f.x,floor+3);ctx.scale(ko?1.9:1,.2);
  const sg=ctx.createRadialGradient(0,0,2,0,0,52*(1-hAir*.3));sg.addColorStop(0,'rgba(0,0,0,'+(.6*(1-hAir*.55))+')');sg.addColorStop(1,'rgba(0,0,0,0)');
  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(0,0,52,0,7);ctx.fill();ctx.restore();
 
- ctx.save();ctx.translate(f.x+(hurt?-f.face*react*4:0),f.y);ctx.scale(f.face,1);ctx.lineJoin='round';ctx.lineCap='round';
+ // al caer (KO) el cuerpo gira hacia atrás sobre los pies y queda tendido
+ const ke=ko?(1-Math.pow(1-clamp(koT/650,0,1),3)):0;
+ ctx.save();ctx.translate(f.x+(hurt&&!ko?-f.face*react*4:0),f.y-15*ke);ctx.scale(f.face,1);if(ko)ctx.rotate(-1.52*ke);ctx.lineJoin='round';ctx.lineCap='round';
 
  // ---------- piezas reutilizables ----------
  const rg=(x,y,r,c)=>{const g=ctx.createRadialGradient(x+r*.3,y-r*.3,r*.1,x,y,r);g.addColorStop(0,c[2]);g.addColorStop(.6,c[1]);g.addColorStop(1,c[0]);return g;};
@@ -495,6 +533,15 @@ function fighter(f){
  arm(shF,armF);
 
  ctx.restore();
+ // ---- Estela del gancho: arco ascendente que sigue al puño ----
+ if(hook&&hks>.12){
+  const hxw=f.x+f.face*armF[2],hyw=f.y+armF[3],fc=f.face,al=Math.min(1,hks*1.3)*(1-hkr);
+  ctx.save();ctx.globalAlpha=al;ctx.lineCap='round';
+  const g=ctx.createLinearGradient(hxw-fc*60,hyw+66,hxw,hyw);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,f.accent);
+  ctx.strokeStyle=g;ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(hxw-fc*58,hyw+66);ctx.quadraticCurveTo(hxw-fc*14,hyw+44,hxw+fc*2,hyw);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(hxw-fc*38,hyw+52);ctx.quadraticCurveTo(hxw-fc*10,hyw+36,hxw+fc*2,hyw);ctx.stroke();
+  ctx.restore();
+ }
  // ---- Efectos del ataque especial ----
  if(special){
   const hx=f.x+f.face*armF[2],hy=f.y+armF[3];
@@ -507,15 +554,25 @@ function fighter(f){
  }
 }
 function burst(x,y,color){for(let i=0;i<14;i++)particles.push({x,y,vx:(Math.random()-.5)*8,vy:(Math.random()-.8)*8,life:25,color});}
-function beginAttack(f,type){if(f.cool>0||f.stun>0||f.block||f.attack>0)return;if(type==='special'){if(f.energy<35)return;f.energy-=35;}f.kind=type;f.state=type;f.attack=type==='special'?390:type==='kick'?280:220;f.attackTotal=f.attack;f.cool=type==='special'?850:type==='kick'?520:390;f.hitDone=false;f.vx*=.35;}
+function beginAttack(f,type){if(f.cool>0||f.stun>0||f.block||f.attack>0)return;if(type==='special'){if(f.energy<35)return;f.energy-=35;}f.kind=type;f.state=type;f.attack=type==='special'?390:type==='kick'?280:type==='hook'?300:220;f.attackTotal=f.attack;f.cool=type==='special'?850:type==='kick'?520:type==='hook'?600:390;f.hitDone=false;f.vx*=.35;}
+// ventana de impacto (ms restantes), alcance, daño y límite para marcar el golpe como fallado
+const ATK={punch:{win:135,range:90,dmg:15,miss:100},kick:{win:180,range:112,dmg:22,miss:100},special:{win:265,range:175,dmg:34,miss:220},hook:{win:190,range:105,dmg:24,miss:130}};
 function attemptHit(f,opp){
- if(f.attack<=0||f.hitDone||f.attack> (f.kind==='special'?265:f.kind==='kick'?180:135))return;
- const range=f.kind==='special'?175:f.kind==='kick'?112:90;
- if(Math.abs(opp.x-f.x)<range&&Math.abs(opp.y-f.y)<90){
-  let damage=f.kind==='special'?34:f.kind==='kick'?22:15;if(opp.block)damage=Math.max(1,Math.ceil(damage*.2));
-  opp.hp=Math.max(0,opp.hp-damage);opp.stun=opp.block?95:230;opp.state='hurt';opp.vx=f.face*(opp.block?1.5:5.5);opp.vy=opp.block?-.8:-2.2;f.energy=Math.min(100,f.energy+14);burst((f.x+opp.x)/2,opp.y-105,f.kind==='special'?'#ffe16a':'#fff');f.hitDone=true;
+ if(ending||f.attack<=0||f.hitDone)return;
+ const a=ATK[f.kind];if(!a||f.attack>a.win)return;
+ if(Math.abs(opp.x-f.x)<a.range&&Math.abs(opp.y-f.y)<90){
+  let damage=a.dmg;if(opp.block)damage=Math.max(1,Math.ceil(damage*.2));
+  opp.hp=Math.max(0,opp.hp-damage);
+  if(f.kind==='hook'){ // el gancho lanza al rival por el aire
+   opp.stun=opp.block?110:340;opp.state='hurt';opp.vx=f.face*(opp.block?2:8);opp.vy=opp.block?-1:-9;
+   burst((f.x+opp.x)/2,opp.y-105,'#fff');burst((f.x+opp.x)/2,opp.y-105,f.accent);
+  }else{
+   opp.stun=opp.block?95:230;opp.state='hurt';opp.vx=f.face*(opp.block?1.5:5.5);opp.vy=opp.block?-.8:-2.2;
+   burst((f.x+opp.x)/2,opp.y-105,f.kind==='special'?'#ffe16a':'#fff');
+  }
+  f.energy=Math.min(100,f.energy+14);f.hitDone=true;
   if(opp.hp<=0)endRound(f===p1?0:1);
- }else if(f.attack<=(f.kind==='special'?220:100))f.hitDone=true;
+ }else if(f.attack<=a.miss)f.hitDone=true;
 }
 function ai(dt){
  const f=p2,o=p1,dist=o.x-f.x,abs=Math.abs(dist);f.face=dist>0?1:-1;f.aiThink-=dt;
@@ -530,6 +587,7 @@ function ai(dt){
  if(abs>130)f.block=false;
 }
 function update(dt){
+ if(ending){updateEnding(dt);return;}
  if(!running||paused)return;
  time-=dt/1000;if(time<=0){time=0;endRound(p1.hp===p2.hp?-1:(p1.hp>p2.hp?0:1));return;}
  const f=p1,o=p2;f.face=o.x>=f.x?1:-1;
@@ -542,16 +600,92 @@ function update(dt){
   if(!f.block){if(keys.e)beginAttack(f,'punch');else if(keys.f)beginAttack(f,'kick');else if(keys.r)beginAttack(f,'special');}
  }
  ai(dt);
- [p1,p2].forEach((z)=>{z.anim+=dt/16;z.cool=Math.max(0,z.cool-dt);z.stun=Math.max(0,z.stun-dt);z.x=Math.max(48,Math.min(912,z.x+z.vx));z.y+=z.vy;z.vy+=gravity;if(z.y>floor){z.y=floor;z.vy=0;if(z.state==='jump')z.state='idle';}if(z.stun>0&&z.state==='hurt')z.vx*=.91;if(z.attack>0){z.attack-=dt;if(z.attack<=0){z.attack=0;z.state='idle';} }});
+ [p1,p2].forEach((z)=>{z.anim+=dt/16;z.cool=Math.max(0,z.cool-dt);z.stun=Math.max(0,z.stun-dt);if(z.stun<=0&&z.state==='hurt')z.state='idle';z.x=Math.max(48,Math.min(912,z.x+z.vx));z.y+=z.vy;z.vy+=gravity;if(z.y>floor){z.y=floor;z.vy=0;if(z.state==='jump')z.state='idle';}if(z.stun>0&&z.state==='hurt')z.vx*=.91;if(z.attack>0){z.attack-=dt;if(z.attack<=0){z.attack=0;z.state='idle';} }});
  attemptHit(p1,p2);attemptHit(p2,p1);
  particles=particles.filter(q=>q.life>0);particles.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.2;q.life--;});
  $('life1').style.width=(p1.hp/p1.maxHp*100)+'%';$('life2').style.width=(p2.hp/p2.maxHp*100)+'%';$('timer').textContent=Math.ceil(time);
 }
-function endRound(winner){if(roundLock)return;roundLock=true;running=false;if(winner>=0)score[winner]++;arenaIndex=(arenaIndex+1)%3;$('round').textContent='MARCADOR '+score[0]+' - '+score[1];const title=winner<0?'¡EMPATE!':(winner===0?'¡ROCCO ES EL CAMPEÓN!':'¡AXEL ES EL CAMPEÓN!');const winnerName=winner<0?'Los dos luchadores dieron una gran pelea':(winner===0?'ROCCO · VICTORIA':'AXEL · VICTORIA');$('overlay').innerHTML='<div class="dialog" style="border:2px solid #e9c66f;box-shadow:0 0 35px #f5c45b55,0 18px 55px #000b"><div style="font-size:48px;filter:drop-shadow(0 5px 12px #f6c65a88)">🏆 ✨ 🥊</div><div style="color:#ffe09a;font-weight:900;letter-spacing:4px;font-size:12px">SECUENCIA DE VICTORIA</div><h1 style="animation:dialogIn .8s ease both">'+title+'</h1><p style="font-size:18px;color:#ffe4ad">'+winnerName+'</p><p>Jugador '+score[0]+' · '+score[1]+' CPU</p><button class="btn" id="again">'+(Math.max(...score)>=2?'NUEVO COMBATE':'SIGUIENTE RONDA')+'</button></div>';$('overlay').classList.remove('hidden');$('again').onclick=()=>{if(Math.max(...score)>=2){score=[0,0];round=1;arenaIndex=0;}else round++;resetRound();$('round').textContent='RONDA '+round;$('overlay').classList.add('hidden');running=true;paused=false;$('status').textContent='¡Combate en curso!';last=performance.now();};}
+/* ===== Fin de ronda: KO a cámara lenta, celebración del ganador y confeti ===== */
+function endRound(winner){
+ if(roundLock)return;roundLock=true;running=false;
+ if(winner>=0)score[winner]++;
+ $('round').textContent='MARCADOR '+score[0]+' - '+score[1];
+ $('life1').style.width=(p1.hp/p1.maxHp*100)+'%';$('life2').style.width=(p2.hp/p2.maxHp*100)+'%';
+ [p1,p2].forEach((z,i)=>{
+  z.attack=0;z.block=false;z.koT=0;z.victT=0;z.bowT=0;z.hopT=0;z.stun=0;
+  if(winner<0||i===winner)z.state='idle';else z.state=z.hp<=0?'ko':'defeat';
+ });
+ ending={winner,t:0,frame:0,shown:false};
+ $('status').textContent=winner<0?'Empate':(winner===0?'¡Victoria de Rocco!':'Victoria de Axel');
+}
+function updateEnding(dt){
+ const e=ending;e.t+=dt;e.frame++;
+ const slow=e.t<700,sd=slow?dt*.5:dt;
+ const w=e.winner>=0?[p1,p2][e.winner]:null,l=w?(w===p1?p2:p1):null;
+ // cámara lenta en el instante del KO: la física avanza un fotograma de cada dos
+ if(!slow||e.frame%2===0){
+  [p1,p2].forEach(z=>{z.x=Math.max(48,Math.min(912,z.x+z.vx));z.y+=z.vy;z.vy+=gravity;if(z.y>floor){z.y=floor;z.vy=0;}z.vx*=.93;});
+ }
+ [p1,p2].forEach(z=>{z.anim+=sd/16;});
+ if(l){
+  l.koT+=sd;
+  // el caído no se sale de la pantalla al tumbarse
+  l.x+=(Math.max(150,Math.min(810,l.x))-l.x)*.04;
+ }
+ if(w&&e.t>=500){
+  if(w.state!=='victory'){w.state='victory';w.victT=0;w.hopT=0;}
+  w.victT+=dt;
+  // Rocco salta de alegría durante el primer tramo de la celebración
+  if(w.style===0&&w.victT<1500){w.hopT-=dt;if(w.hopT<=0&&w.y>=floor-1){w.vy=-9.5;w.hopT=640;}}
+  if(e.t<2800){
+   const pal=['#ffd36a','#ff6fa8','#6fe3ff','#ffffff',w.accent];
+   for(let i=0;i<2;i++)confetti.push({x:Math.random()*960,y:-10,vx:(Math.random()-.5)*1.6,vy:1.2+Math.random()*2.4,rot:Math.random()*6,vr:(Math.random()-.5)*.3,w:6+Math.random()*5,h:3+Math.random()*4,color:pal[Math.floor(Math.random()*pal.length)],life:420});
+  }
+ }
+ if(!w&&e.t>=400){[p1,p2].forEach(z=>{if(z.state!=='bow')z.state='bow';z.bowT+=dt;});}
+ confetti.forEach(c=>{c.x+=c.vx+Math.sin(c.life*.09)*.7;c.y+=c.vy;c.rot+=c.vr;c.life--;});
+ confetti=confetti.filter(c=>c.y<560&&c.life>0);
+ particles=particles.filter(q=>q.life>0);particles.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.2;q.life--;});
+ if(e.t>=3200&&!e.shown){e.shown=true;showEndDialog(e.winner);}
+}
+function showEndDialog(winner){
+ const title=winner<0?'¡EMPATE!':(winner===0?'¡ROCCO ES EL CAMPEÓN!':'¡AXEL ES EL CAMPEÓN!');
+ const winnerName=winner<0?'Los dos luchadores dieron una gran pelea':(winner===0?'ROCCO · VICTORIA':'AXEL · VICTORIA');
+ $('overlay').innerHTML='<div class="dialog" style="border:2px solid #e9c66f;box-shadow:0 0 35px #f5c45b55,0 18px 55px #000b"><div style="font-size:48px;filter:drop-shadow(0 5px 12px #f6c65a88)">🏆 ✨ 🥊</div><div style="color:#ffe09a;font-weight:900;letter-spacing:4px;font-size:12px">SECUENCIA DE VICTORIA</div><h1 style="animation:dialogIn .8s ease both">'+title+'</h1><p style="font-size:18px;color:#ffe4ad">'+winnerName+'</p><p>Jugador '+score[0]+' · '+score[1]+' CPU</p><button class="btn" id="again">'+(Math.max(...score)>=2?'NUEVO COMBATE':'SIGUIENTE RONDA')+'</button></div>';
+ $('overlay').classList.remove('hidden');
+ $('again').onclick=()=>{
+  if(Math.max(...score)>=2){score=[0,0];round=1;arenaIndex=0;}else{round++;arenaIndex=(arenaIndex+1)%3;}
+  resetRound();$('round').textContent='RONDA '+round;$('overlay').classList.add('hidden');running=true;paused=false;$('status').textContent='¡Combate en curso!';last=performance.now();
+ };
+}
+function drawEndingBack(){
+ const e=ending,w=e.winner>=0?[p1,p2][e.winner]:null;
+ if(w&&e.t>500){ // foco dorado sobre el ganador
+  const a=Math.min(1,(e.t-500)/600),g=ctx.createRadialGradient(w.x,floor-90,10,w.x,floor-90,270);
+  g.addColorStop(0,'rgba(255,224,140,'+(.42*a)+')');g.addColorStop(1,'rgba(255,224,140,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
+ }
+}
+function drawEndingFront(){
+ const e=ending,t=e.t,w=e.winner>=0?[p1,p2][e.winner]:null;
+ confetti.forEach(c=>{ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.rot);ctx.fillStyle=c.color;ctx.fillRect(-c.w/2,-c.h/2,c.w,c.h);ctx.restore();});
+ if(t<1500){ // cartel K.O. / TIEMPO que entra con un golpe de escala
+  const txt=(p1.hp<=0||p2.hp<=0)?'K.O.':'TIEMPO',k=Math.min(1,t/260),s=1+(1-k)*(1-k)*1.8,a=t>1100?1-(t-1100)/400:1;
+  ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.translate(480,225);ctx.scale(s,s);
+  ctx.font='900 120px system-ui';ctx.textAlign='center';ctx.lineWidth=10;ctx.strokeStyle='#2a0b10';ctx.strokeText(txt,0,0);ctx.fillStyle='#ff5148';ctx.fillText(txt,0,0);ctx.restore();
+ }
+ if(t>=1500){
+  const a=Math.min(1,(t-1500)/400),txt=w?w.name+' GANA LA RONDA':'EMPATE';
+  ctx.save();ctx.globalAlpha=a;ctx.font='900 40px system-ui';ctx.textAlign='center';ctx.lineWidth=7;ctx.strokeStyle='#2a1a08';ctx.strokeText(txt,480,150);ctx.fillStyle='#ffd36a';ctx.fillText(txt,480,150);ctx.restore();
+ }
+}
 function draw(){
- background();fighter(p1);fighter(p2);
+ background();
+ if(ending)drawEndingBack();
+ fighter(p1);fighter(p2);
  particles.forEach(q=>{ctx.globalAlpha=q.life/25;ctx.fillStyle=q.color;ctx.beginPath();ctx.arc(q.x,q.y,4,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;
  [p1,p2].forEach((f,i)=>{rr(i?770:60,498,130,8,5,'#36415a');rr(i?770:60,498,130*f.energy/100,8,5,f.accent);label('ENERGÍA',i?835:125,490,10,'#fff');});
+ if(ending)drawEndingFront();
  if(paused){ctx.fillStyle='#070b16aa';ctx.fillRect(0,0,960,540);label('PAUSA',480,250,52,'#ffdc82');label('Pulsa ESC para continuar',480,290,20);}
 }
 function loop(t){const dt=Math.min(32,t-last||16);last=t;update(dt);draw();requestAnimationFrame(loop);}
@@ -559,10 +693,18 @@ function startGame(){arenaIndex=0;resetRound();score=[0,0];round=1;$('round').te
 $('start').onclick=startGame;
 window.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();
- if(k==='escape'){if(!running)return;paused=!paused;$('status').textContent=paused?'Partida pausada':'¡Combate en curso!';return;}
+ if(k==='escape'){if(!running||ending)return;paused=!paused;$('status').textContent=paused?'Partida pausada':'¡Combate en curso!';return;}
  keys[k]=true;
 });
 window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
+// Clic izquierdo del ratón sobre el escenario: gancho
+canvas.addEventListener('mousedown',e=>{
+ if(e.button!==0)return;e.preventDefault();
+ if(!running||paused||ending)return;
+ if(p1.stun>0||p1.block)return;
+ beginAttack(p1,'hook');
+});
+canvas.addEventListener('dragstart',e=>e.preventDefault());
 resetRound();
 requestAnimationFrame(loop);
 })();
