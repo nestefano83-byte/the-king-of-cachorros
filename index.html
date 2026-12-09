@@ -13,7 +13,11 @@ main{max-width:1120px;margin:22px auto;padding:0 14px}.cabinet{background:#10192
 .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080d19d9;padding:18px;text-align:center}.overlay.hidden{display:none}.dialog{max-width:580px;background:linear-gradient(145deg,#263758,#121a2c);border:1px solid #69789c;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0009}.dialog{animation:dialogIn .65s cubic-bezier(.2,.8,.2,1)}@keyframes dialogIn{from{transform:perspective(900px) rotateX(13deg) scale(.82);opacity:0}to{transform:perspective(900px) rotateX(0) scale(1);opacity:1}}.dialog h1{font-size:clamp(26px,6vw,44px);line-height:1;margin:0 0 10px;color:var(--gold);text-shadow:0 4px #5b2e37}.dialog p{color:#d3dbee}.btn{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(180deg,#ffe58a,#e5a73e);color:#271a12;font-weight:1000;font-size:16px;cursor:pointer;box-shadow:0 4px #89542a}.btn:active{transform:translateY(2px);box-shadow:0 2px #89542a}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;background:#0d1424;border-top:1px solid #303b58}.controlcard{background:#151f34;border:1px solid #303f60;border-radius:12px;padding:12px}.controlcard b{color:var(--gold)}.keys{font-size:13px;line-height:1.9}.key{display:inline-block;padding:1px 7px;border:1px solid #667493;border-radius:5px;background:#26334e;font-weight:900;font-size:12px}.footer{padding:12px 16px;color:#95a3c0;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:600px){.hud{grid-template-columns:1fr 54px 1fr;padding:9px;gap:6px}.timer{font-size:26px}.controls{grid-template-columns:1fr}.dialog{padding:18px}}
-</style></head>
+</style><style>
+.stage{height:auto;aspect-ratio:16/9;overflow:hidden;background:#101827}
+.stage canvas#game{display:none}
+.stage canvas#game3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script></head>
 <body>
 <header><div class="brand">THE KING OF <span>CACHORROS</span></div><div class="tag">FIGHTING ARENA · COMBATE 2.5D · 1 JUGADOR VS IA</div></header>
 <main><section class="cabinet">
@@ -41,6 +45,112 @@ function resetRound(){time=99;roundLock=false;particles=[];p1=makeFighter('ROCCO
 function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
 function label(t,x,y,size,color='#fff'){ctx.font='900 '+size+'px system-ui';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(t,x,y);}
 let arenaIndex=0;
+let renderer3d,scene3d,camera3d,clock3d;
+const actors3d=[];
+function mat3d(color,rough=.72,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});}
+function capsulePart(parent, a,b,r1,r2,material){
+ const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),d=end.clone().sub(start);
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),12),material);
+ mesh.position.copy(start).add(end).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(mesh);return mesh;
+}
+function spherePart(parent,pos,scale,material,segments=20){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,segments,16),material);m.position.set(...pos);m.scale.set(...scale);parent.add(m);return m;
+}
+function make3DFighter(f){
+ const root=new THREE.Group();scene3d.add(root);
+ const skin=mat3d(f.skin),hair=mat3d(f.hair),shirt=mat3d(f.shirt),pants=mat3d(f.pants),accent=mat3d(f.accent,.4,.12),dark=mat3d('#171b27'),white=mat3d('#f2eee4'),iris=mat3d('#211b19');
+ const torso=new THREE.Group();torso.position.y=1.38;root.add(torso);
+ spherePart(torso,[0,0,0],[.48,.67,.27],shirt,28);
+ spherePart(torso,[0,.30,0],[.49,.34,.28],shirt,24);
+ spherePart(torso,[0,-.43,0],[.43,.17,.28],pants,20);
+ // Anatomía del torso y detalles de ropa
+ spherePart(torso,[-.18,.04,.245],[.20,.22,.075],shirt,18);spherePart(torso,[.18,.04,.245],[.20,.22,.075],shirt,18);
+ for(let i=0;i<3;i++){spherePart(torso,[-.12+(i%2)*.24,-.20-Math.floor(i/2)*.12,.254],[.105,.065,.035],mat3d('#b9c4d2'),12);}
+ const belt=new THREE.Mesh(new THREE.BoxGeometry(.84,.09,.53),accent);belt.position.y=-.42;torso.add(belt);
+ const buckle=new THREE.Mesh(new THREE.BoxGeometry(.13,.12,.04),white);buckle.position.set(0,-.42,.29);torso.add(buckle);
+ const neck=spherePart(torso,[0,.68,0],[.15,.19,.15],skin);
+ const head=new THREE.Group();head.position.set(0,.98,0);torso.add(head);
+ spherePart(head,[0,0,0],[.29,.36,.27],skin,28);
+ spherePart(head,[0,.23,-.005],[.30,.17,.28],hair,24);
+ spherePart(head,[-.20,.12,.02],[.12,.20,.24],hair,16);
+ spherePart(head,[.20,.12,.02],[.12,.20,.24],hair,16);
+ // Rostro visible de perfil tres cuartos
+ spherePart(head,[.11,-.04,.238],[.065,.045,.035],white,14);
+ spherePart(head,[.13,-.04,.27],[.027,.03,.018],iris,12);
+ spherePart(head,[.10,-.15,.24],[.11,.025,.025],mat3d('#6e3732'),12);
+ const limbs=[];
+ function makeArm(side){
+  const g=new THREE.Group();g.position.set(side*.43,.42,0);torso.add(g);
+  capsulePart(g,[0,0,0],[side*.10,-.39,.02],.16,.13,skin);
+  spherePart(g,[side*.10,-.39,.02],[.14,.14,.14],skin);
+  capsulePart(g,[side*.10,-.39,.02],[side*.12,-.72,.12],.13,.105,skin);
+  const glove=spherePart(g,[side*.12,-.79,.17],[.18,.16,.17],accent);
+  limbs.push({group:g,kind:'arm',side});return g;
+ }
+ function makeLeg(side){
+  const g=new THREE.Group();g.position.set(side*.22,-.48,0);root.add(g);
+  capsulePart(g,[0,0,0],[side*.025,-.47,0],.20,.15,pants);
+  spherePart(g,[side*.025,-.47,0],[.16,.16,.16],pants);
+  capsulePart(g,[side*.025,-.47,0],[side*.04,-.88,.03],.145,.105,pants);
+  spherePart(g,[side*.04,-.91,.13],[.22,.12,.32],dark);
+  limbs.push({group:g,kind:'leg',side});return g;
+ }
+ makeArm(-1);makeArm(1);makeLeg(-1);makeLeg(1);
+ // ribetes y costuras
+ const seam=new THREE.Mesh(new THREE.BoxGeometry(.025,.65,.018),accent);seam.position.set(0,-.02,.278);torso.add(seam);
+ return {root,torso,head,limbs,accent: f.accent,phase:Math.random()*6};
+}
+function init3D(){
+ const stage=document.querySelector('.stage');
+ renderer3d=new THREE.WebGLRenderer({antialias:true,alpha:false});
+ renderer3d.domElement.id='game3d';renderer3d.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer3d.setSize(stage.clientWidth,stage.clientHeight);
+ renderer3d.shadowMap.enabled=true;renderer3d.shadowMap.type=THREE.PCFSoftShadowMap;
+ stage.appendChild(renderer3d.domElement);
+ scene3d=new THREE.Scene();scene3d.background=new THREE.Color('#18233a');scene3d.fog=new THREE.Fog('#18233a',13,28);
+ camera3d=new THREE.PerspectiveCamera(36,stage.clientWidth/stage.clientHeight,.1,100);camera3d.position.set(0,5.3,15.5);camera3d.lookAt(0,1.55,0);
+ scene3d.add(new THREE.HemisphereLight(0xbdd7ff,0x30202b,2.1));
+ const keyLight=new THREE.DirectionalLight(0xffe3bd,3.1);keyLight.position.set(-4,9,7);keyLight.castShadow=true;scene3d.add(keyLight);
+ const rim=new THREE.DirectionalLight(0x67cfff,2.0);rim.position.set(5,5,-5);scene3d.add(rim);
+ const floorMat=mat3d('#3d3948',.9),floorMesh=new THREE.Mesh(new THREE.BoxGeometry(19,.22,8),floorMat);floorMesh.position.y=-.13;floorMesh.receiveShadow=true;scene3d.add(floorMesh);
+ const grid=new THREE.GridHelper(18,18,0xc69b66,0x65546a);grid.position.y=-.005;scene3d.add(grid);
+ for(let i=0;i<8;i++){const pillar=new THREE.Mesh(new THREE.BoxGeometry(.55,3.4,.55),mat3d(i%2?'#34415c':'#4b3446'));pillar.position.set(-8+i*2.3,1.55,-3.1);scene3d.add(pillar);const cap=new THREE.Mesh(new THREE.BoxGeometry(.85,.16,.85),mat3d('#d2a96c',.45,.25));cap.position.set(-8+i*2.3,3.28,-3.1);scene3d.add(cap);}
+ const sun=new THREE.Mesh(new THREE.CircleGeometry(1.1,48),new THREE.MeshBasicMaterial({color:'#f5bd79'}));sun.position.set(5,4,-5);scene3d.add(sun);
+ actors3d.push(make3DFighter({skin:'#b87952',hair:'#20202b',shirt:'#2865a8',pants:'#202b42',accent:'#f3c75c'}));
+ actors3d.push(make3DFighter({skin:'#e0aa83',hair:'#38252a',shirt:'#9b3e55',pants:'#27263d',accent:'#70d9d0'}));
+ window.addEventListener('resize',()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer3d.setSize(w,h);camera3d.aspect=w/h;camera3d.updateProjectionMatrix();});
+}
+function animateActor(actor,f,dt){
+ const moving=Math.abs(f.vx)>.25,walk=moving?Math.sin(f.anim*.20):0;
+ actor.root.position.set((f.x-480)/88,Math.max(0,(floor-f.y)/88),f===p1?.35:-.35);
+ actor.root.rotation.y=f.face===1?0:Math.PI;
+ actor.root.scale.setScalar(1);
+ const attacking=f.attack>0,kind=f.kind;
+ actor.torso.rotation.z=attacking?(kind==='kick'?.08: -.10):Math.sin(f.anim*.045)*.018;
+ actor.torso.position.y=1.38+(moving?Math.abs(walk)*.035:Math.sin(f.anim*.06)*.012);
+ actor.head.rotation.z=Math.sin(f.anim*.035)*.025;
+ actor.limbs.forEach(l=>{
+  if(l.kind==='leg'){
+   l.group.rotation.x=moving?walk*.42:0;
+   if(attacking&&kind==='kick'&&l.side===1)l.group.rotation.x=-1.15;
+   if(f.state==='jump')l.group.rotation.x=-.45;
+  }else{
+   l.group.rotation.x=moving? -walk*.22:0;
+   if(f.block)l.group.rotation.x=-1.15;
+   if(attacking&&kind==='punch'&&l.side===1)l.group.rotation.x=-1.45;
+   if(attacking&&kind==='special')l.group.rotation.x=-1.6;
+   if(f.state==='hurt')l.group.rotation.z=l.side*.4;
+  }
+  if(f.block&&l.kind==='arm')l.group.rotation.z=l.side*.45;
+ });
+}
+function draw3D(){
+ if(!renderer3d)return;
+ const dt=clock3d?clock3d.getDelta():.016;
+ animateActor(actors3d[0],p1,dt);animateActor(actors3d[1],p2,dt);
+ actors3d.forEach((a,i)=>{a.root.traverse(o=>{if(o.isMesh){o.castShadow=true;}});});
+ renderer3d.render(scene3d,camera3d);
+}
+
 function background(){
  const arenas=[
   {name:'DOJO DEL DRAGÓN',sky:['#172c49','#bd765b','#30233b'],sun:'#ffd995',floor:'#453a43',glow:'#f2b75c'},
@@ -138,6 +248,7 @@ function update(dt){
 }
 function endRound(winner){if(roundLock)return;roundLock=true;running=false;if(winner>=0)score[winner]++;arenaIndex=(arenaIndex+1)%3;$('round').textContent='MARCADOR '+score[0]+' - '+score[1];const title=winner<0?'¡EMPATE!':(winner===0?'¡ROCCO ES EL CAMPEÓN!':'¡AXEL ES EL CAMPEÓN!');const winnerName=winner<0?'Los dos luchadores dieron una gran pelea':(winner===0?'ROCCO · VICTORIA':'AXEL · VICTORIA');$('overlay').innerHTML='<div class="dialog" style="border:2px solid #e9c66f;box-shadow:0 0 35px #f5c45b55,0 18px 55px #000b"><div style="font-size:48px;filter:drop-shadow(0 5px 12px #f6c65a88)">🏆 ✨ 🥊</div><div style="color:#ffe09a;font-weight:900;letter-spacing:4px;font-size:12px">SECUENCIA DE VICTORIA</div><h1 style="animation:dialogIn .8s ease both">'+title+'</h1><p style="font-size:18px;color:#ffe4ad">'+winnerName+'</p><p>Jugador '+score[0]+' · '+score[1]+' CPU</p><button class="btn" id="again">'+(Math.max(...score)>=2?'NUEVO COMBATE':'SIGUIENTE RONDA')+'</button></div>';$('overlay').classList.remove('hidden');$('again').onclick=()=>{if(Math.max(...score)>=2){score=[0,0];round=1;arenaIndex=0;}else round++;resetRound();$('round').textContent='RONDA '+round;$('overlay').classList.add('hidden');running=true;paused=false;$('status').textContent='¡Combate en curso!';last=performance.now();};}
 function draw(){
+ draw3D();return;
  background();fighter(p1);fighter(p2);
  particles.forEach(q=>{ctx.globalAlpha=q.life/25;ctx.fillStyle=q.color;ctx.beginPath();ctx.arc(q.x,q.y,4,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;
  [p1,p2].forEach((f,i)=>{rr(i?770:60,498,130,8,5,'#36415a');rr(i?770:60,498,130*f.energy/100,8,5,f.accent);label('ENERGÍA',i?835:125,490,10,'#fff');});
@@ -152,6 +263,8 @@ window.addEventListener('keydown',e=>{
  keys[k]=true;
 });
 window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
-resetRound();requestAnimationFrame(loop);
+resetRound();
+try{init3D();clock3d=new THREE.Clock();}catch(err){$('status').textContent='No se pudo iniciar el motor 3D: '+err.message;console.error(err);}
+requestAnimationFrame(loop);
 })();
 </script></body></html>
