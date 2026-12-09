@@ -178,8 +178,10 @@ function fighter(f){
  ctx.save();ctx.translate(f.x,f.y+bob);ctx.scale(f.face,1);
  // Ground shadow and foot contact
  ctx.globalAlpha=.35;ctx.fillStyle='#050812';ctx.beginPath();ctx.ellipse(0,2,49,11,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ // Human proportions: longer legs, compact joints and natural foot contact.
+ ctx.save();ctx.scale(1,1.42);
  // Rear leg: thigh, knee, shin and detailed shoe
- let rearSwing=walk*10,frontSwing=-walk*10;
+ let rearSwing=walk*8,frontSwing=-walk*8;
  if(kick)frontSwing=43;
  stroke(-13,-48,-18+rearSwing,-22,19,'#101827',f.pants);
  joint(-18+rearSwing,-22,9);
@@ -195,6 +197,7 @@ function fighter(f){
  rr(-43+rearSwing,-14,27,5,3,'#30394c');rr(16+frontSwing,-14,29,5,3,'#30394c');
  ctx.strokeStyle=f.accent;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-37+rearSwing,-7);ctx.lineTo(-23+rearSwing,-7);ctx.moveTo(21+frontSwing,-7);ctx.lineTo(36+frontSwing,-7);ctx.stroke();
  for(let i=0;i<3;i++){ctx.fillStyle='#d8dce8';ctx.fillRect(-35+rearSwing+i*5,-12,2,3);ctx.fillRect(22+frontSwing+i*5,-12,2,3);}
+ ctx.restore();
  // Torso silhouette and layered clothing
  ctx.fillStyle=grad(-30,-127,30,-42,'#101827',f.shirt);
  ctx.beginPath();ctx.moveTo(-17,-128);ctx.quadraticCurveTo(-31,-122,-32,-96);ctx.lineTo(-26,-52);ctx.quadraticCurveTo(0,-42,26,-52);ctx.lineTo(32,-96);ctx.quadraticCurveTo(31,-122,17,-128);ctx.closePath();ctx.fill();
@@ -225,6 +228,8 @@ function fighter(f){
  }
  // Shoulder caps and sleeve piping
  ctx.strokeStyle=f.accent;ctx.lineWidth=3;ctx.beginPath();ctx.arc(-22,-112,10,Math.PI*.1,Math.PI*.85);ctx.arc(22,-112,10,Math.PI*.15,Math.PI*.9);ctx.stroke();
+ // Smaller head relative to shoulders, with a defined jaw: less cartoon-like proportions.
+ ctx.save();ctx.translate(0,-154);ctx.scale(.68,.68);ctx.translate(0,154);
  // Neck shadow, ears, jaw and face
  let face=ctx.createRadialGradient(-9,-162,3,0,-153,35);face.addColorStop(0,skinLight);face.addColorStop(.72,skinMid);face.addColorStop(1,skinDark);
  ctx.fillStyle=face;ctx.beginPath();ctx.moveTo(-24,-171);ctx.quadraticCurveTo(-29,-154,-20,-135);ctx.quadraticCurveTo(0,-121,20,-135);ctx.quadraticCurveTo(29,-154,24,-171);ctx.quadraticCurveTo(15,-188,0,-185);ctx.quadraticCurveTo(-18,-187,-24,-171);ctx.fill();
@@ -246,6 +251,7 @@ function fighter(f){
  // Headband and tied tails
  rr(-27,-177,54,6,3,f.accent);ctx.fillStyle=f.accent;ctx.beginPath();ctx.moveTo(24,-175);ctx.lineTo(43,-168);ctx.lineTo(27,-165);ctx.fill();
  ctx.strokeStyle='#fff9';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(28,-80);ctx.lineTo(38,-80);ctx.moveTo(-38,-80);ctx.lineTo(-28,-80);ctx.stroke();
+ ctx.restore();
  if(f.state==='hurt'){ctx.globalAlpha=.22;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,-155,34,39,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
  ctx.restore();
  if(special){ctx.save();let aura=ctx.createRadialGradient(f.x+f.face*35,f.y-105,5,f.x+f.face*35,f.y-105,82);aura.addColorStop(0,f.accent+'aa');aura.addColorStop(1,f.accent+'00');ctx.fillStyle=aura;ctx.beginPath();ctx.arc(f.x+f.face*35,f.y-105,82,0,Math.PI*2);ctx.fill();ctx.strokeStyle=f.accent;ctx.lineWidth=5;ctx.beginPath();ctx.arc(f.x+f.face*38,f.y-105,39+Math.sin(f.anim)*8,0,Math.PI*2);ctx.stroke();ctx.restore();}
