@@ -41,7 +41,7 @@ function resetRound(){time=99;roundLock=false;particles=[];p1=makeFighter('ROCCO
 function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
 function label(t,x,y,size,color='#fff'){ctx.font='900 '+size+'px system-ui';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(t,x,y);}
 let arenaIndex=0;
-function background(){
+function backgroundFallback(){
  const arenas=[
   {name:'DOJO DEL DRAGÓN',sky:['#102943','#c77b5e','#322638'],sun:'#ffe0a0',floor:'#493b3e',glow:'#f2bd68'},
   {name:'NEÓN DE TOKIO',sky:['#090f2c','#342b59','#171b36'],sun:'#ff75d5',floor:'#25243c',glow:'#53e7ff'},
@@ -92,6 +92,47 @@ function background(){
  // Stage edge and arena title plaque
  ctx.fillStyle='#111827';ctx.fillRect(0,432,960,10);ctx.fillStyle=a.glow;ctx.fillRect(0,432,960,2);
  rr(365,18,230,34,12,'#101727bb');ctx.strokeStyle=a.glow;ctx.lineWidth=1.5;ctx.strokeRect(365,18,230,34);label(a.name,480,41,16,'#fff0c8');
+}
+
+const stagePhotos=[
+ {name:'SHIBUYA — TOKIO, JAPÓN',credit:'Foto: Joli Rumi · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/Special:FilePath/2025_Shibuya_Crossing_at_night.jpg?width=1920'},
+ {name:'FUSHIMI INARI — KIOTO, JAPÓN',credit:'Foto: Guilhem Vellut · CC BY 2.0',url:'https://commons.wikimedia.org/wiki/Special:FilePath/Fushimi_Inari_Shrine_%40_Kyoto_%2813406172275%29.jpg?width=1920'},
+ {name:'MACHU PICCHU — CUSCO, PERÚ',credit:'Foto: Brian Jeffery Beggerly · CC BY 2.0',url:'https://commons.wikimedia.org/wiki/Special:FilePath/Panoramic_view_of_Machu_Picchu.jpg?width=1920'}
+];
+const stageImages=stagePhotos.map(s=>{const im=new Image();im.decoding='async';im.src=s.url;return im;});
+function background(){
+ const index=arenaIndex%stagePhotos.length,photo=stagePhotos[index],im=stageImages[index];
+ if(!im.complete||!im.naturalWidth){backgroundFallback();return;}
+ const sw=im.naturalWidth,sh=im.naturalHeight,scale=Math.max(960/sw,442/sh);
+ const dw=sw*scale,dh=sh*scale,dx=(960-dw)/2,dy=(442-dh)/2;
+ ctx.save();
+ ctx.drawImage(im,dx,dy,dw,dh);
+ // Cinematic atmosphere while preserving a readable fighting silhouette.
+ const shade=ctx.createLinearGradient(0,0,0,442);
+ shade.addColorStop(0,'#06101b55');shade.addColorStop(.55,'#07111a22');shade.addColorStop(1,'#07111acc');
+ ctx.fillStyle=shade;ctx.fillRect(0,0,960,442);
+ const vignette=ctx.createRadialGradient(480,210,120,480,210,620);
+ vignette.addColorStop(0,'#00000000');vignette.addColorStop(1,'#02061188');
+ ctx.fillStyle=vignette;ctx.fillRect(0,0,960,442);
+ // Realistic arena floor with perspective, reflections and a clean combat lane.
+ const floor=ctx.createLinearGradient(0,442,0,540);
+ floor.addColorStop(0,'#28313b');floor.addColorStop(.18,'#171f2b');floor.addColorStop(1,'#080d16');
+ ctx.fillStyle=floor;ctx.fillRect(0,442,960,98);
+ ctx.fillStyle='#d8c49a';ctx.globalAlpha=.62;ctx.fillRect(0,441,960,2);ctx.globalAlpha=1;
+ const reflection=ctx.createLinearGradient(0,444,0,510);
+ reflection.addColorStop(0,'#a9c4d522');reflection.addColorStop(1,'#a9c4d500');
+ ctx.fillStyle=reflection;ctx.fillRect(0,444,960,66);
+ ctx.strokeStyle='#c4d5e0';ctx.globalAlpha=.17;ctx.lineWidth=1.5;
+ for(let x=-280;x<1300;x+=95){ctx.beginPath();ctx.moveTo(480,444);ctx.lineTo(x,540);ctx.stroke();}
+ for(let y=470;y<540;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(960,y);ctx.stroke();}
+ ctx.globalAlpha=1;
+ // Location plaque and image attribution.
+ rr(285,16,390,38,10,'#07101ddd');
+ ctx.strokeStyle='#e8c98a';ctx.lineWidth=1.4;ctx.strokeRect(285,16,390,38);
+ label(photo.name,480,40,15,'#fff0c8');
+ ctx.font='10px system-ui';ctx.textAlign='right';ctx.fillStyle='#f5f1e8';ctx.globalAlpha=.82;
+ ctx.fillText(photo.credit,948,530);ctx.globalAlpha=1;
+ ctx.restore();
 }
 function limb(x1,y1,x2,y2,width,color){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
 function fighter(f){
