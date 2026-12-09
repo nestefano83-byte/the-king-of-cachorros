@@ -889,7 +889,8 @@ canvas.addEventListener('mousedown',e=>{
  beginAttack(p1,'hook');
 });
 canvas.addEventListener('dragstart',e=>e.preventDefault());
-init3D();
+// Renderizado 3D desactivado temporalmente: usar los luchadores 2D estables.
+// init3D();
 resetRound();
 requestAnimationFrame(loop);
 })();
