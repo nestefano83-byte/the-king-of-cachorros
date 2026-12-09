@@ -80,12 +80,13 @@ function sfx(name){
   case 'ko': tone(220,.28,'sawtooth',.13,-150);tone(90,.48,'triangle',.16,-45);break;
   case 'victory': tone(523,.18,'triangle',.11);setTimeout(()=>tone(659,.2,'triangle',.11),140);setTimeout(()=>tone(784,.34,'triangle',.13),290);break;
   case 'pause': tone(440,.08,'sine',.07,-120);break;
+   case 'ready': tone(660,.12,'triangle',.12,120);tone(880,.18,'triangle',.12);break;
  }
 }
 function setSoundEnabled(enabled){
  soundEnabled=enabled;
  const b=$('soundToggle');if(b){b.textContent=enabled?'🔊 SONIDO: ACTIVADO':'🔇 SONIDO: SILENCIADO';b.setAttribute('aria-pressed',String(enabled));}
- if(enabled)ensureAudio();
+ if(enabled){ensureAudio();sfx('ready');}
 }
 function makeFighter(name,x,face,skin,hair,shirt,pants,accent){return {name,x,y:floor,vx:0,vy:0,face,hp:300,maxHp:300,skin,hair,shirt,pants,accent,state:'idle',anim:0,attack:0,kind:'',cool:0,stun:0,block:false,energy:0,hitDone:false,aiThink:0,step:0,koT:0,victT:0,bowT:0,hopT:0};}
 let p1,p2;
@@ -744,7 +745,10 @@ function draw(){
  if(paused){ctx.fillStyle='#070b16aa';ctx.fillRect(0,0,960,540);label('PAUSA',480,250,52,'#ffdc82');label('Pulsa ESC para continuar',480,290,20);}
 }
 function loop(t){const dt=Math.min(32,t-last||16);last=t;update(dt);draw();requestAnimationFrame(loop);}
-function startGame(){ensureAudio();arenaIndex=0;resetRound();score=[0,0];round=1;$('round').textContent='RONDA 1';$('overlay').classList.add('hidden');$('status').textContent='¡Combate en curso!';running=true;paused=false;last=performance.now();}
+function startGame(){ensureAudio();sfx('ready');arenaIndex=0;resetRound();score=[0,0];round=1;$('round').textContent='RONDA 1';$('overlay').classList.add('hidden');$('status').textContent='¡Combate en curso!';running=true;paused=false;last=performance.now();}
+// Desbloquea Web Audio en la primera interacción del usuario (Chrome/Edge/Safari).
+document.addEventListener('pointerdown',()=>{const ac=ensureAudio();if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});},{once:true});
+document.addEventListener('keydown',()=>{const ac=ensureAudio();if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});},{once:true});
 $('start').onclick=startGame;
 $('soundToggle').onclick=()=>setSoundEnabled(!soundEnabled);
 window.addEventListener('keydown',e=>{
